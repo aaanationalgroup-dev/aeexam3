@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aeExam 通识测评 — General Aptitude Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#ffffff;
+  --ink2:#f4f0e4;
+  --gold:#c9971f;
+  --gold-light:#f0c64a;
+  --gold-deep:#8a6610;
+  --cream:#2a2416;
+  --crimson:#c0392b;
+  --emerald:#1e8449;
+  --steel:#6b6655;
+  --card:#ffffff;
+  --card-line:rgba(201,151,31,0.35);
+  --font-display:'Cinzel', serif;
+  --font-body:'Inter', sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:radial-gradient(ellipse at top, #fffdf6 0%, #fbf6e9 45%, #f5ecd6 100%);
+  color:var(--cream);
+  font-family:var(--font-body);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer;}
+::selection{background:var(--gold);color:#fff;}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-thumb{background:var(--gold-deep);border-radius:6px;}
+::-webkit-scrollbar-track{background:var(--ink2);}
+
+a{color:var(--gold-deep);}
+
+/* ============ LAYOUT SHELLS ============ */
+.screen{display:none;width:100%;min-height:100vh;}
+.screen.active{display:block;animation:fadeIn .5s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px;}
+
+/* ============ TOP LANGUAGE BAR ============ */
+.langbar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:12px 16px;background:linear-gradient(180deg,#fffdf6,#f5ecd6);
+  border-bottom:1px solid var(--card-line);
+}
+.social-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.action-btn{
+  display:flex;align-items:center;gap:5px;background:#fffaf0;border:1px solid rgba(201,151,31,0.35);
+  color:var(--gold-deep);padding:6px 12px;border-radius:18px;font-size:12px;font-weight:700;
+  transition:all .2s ease;white-space:nowrap;
+}
+.action-btn:hover{background:var(--gold);color:#1a1305;border-color:var(--gold);transform:translateY(-1px);}
+.action-btn.is-active{background:var(--gold);color:#1a1305;box-shadow:0 0 10px rgba(201,151,31,.55);}
+.lang-group{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-left:auto;}
+.langbtn{
+  background:transparent;border:1px solid rgba(201,151,31,0.35);
+  color:var(--steel);padding:6px 14px;border-radius:20px;
+  font-size:12.5px;letter-spacing:.3px;font-weight:600;
+  transition:all .25s ease;
+}
+.langbtn:hover{border-color:var(--gold);color:var(--gold-deep);}
+.langbtn.active{background:var(--gold);color:#1a1305;border-color:var(--gold);}
+
+/* ============ HERO / TROPHY LOGO ============ */
+.hero{position:relative;text-align:center;padding:56px 20px 20px;overflow:hidden;}
+#particleCanvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+.trophy-stage{position:relative;width:220px;height:240px;margin:0 auto 8px;z-index:2;}
+.trophy-glow{
+  position:absolute;inset:-40px;border-radius:50%;
+  background:radial-gradient(circle, rgba(247,224,138,0.55) 0%, rgba(201,151,31,0.18) 45%, transparent 72%);
+  animation:pulseGlow 2.6s ease-in-out infinite;
+  filter:blur(2px);
+}
+@keyframes pulseGlow{0%,100%{transform:scale(0.92);opacity:.75;}50%{transform:scale(1.12);opacity:1;}}
+.trophy-svg{position:relative;width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(247,224,138,.65));animation:trophyFloat 3.4s ease-in-out infinite;}
+@keyframes trophyFloat{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-9px) rotate(-1.5deg);}}
+
+.brand-title{
+  font-family:var(--font-display);font-weight:900;
+  font-size:clamp(40px,8vw,76px);letter-spacing:6px;
+  background:linear-gradient(180deg,#fff6d8 0%, var(--gold-light) 35%, var(--gold) 65%, var(--gold-deep) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin:6px 0 0;position:relative;z-index:2;
+  text-shadow:0 2px 24px rgba(201,151,31,.35);
+}
+.brand-sub{
+  font-family:var(--font-display);font-weight:800;font-size:clamp(15px,2.8vw,22px);
+  letter-spacing:2.5px;margin-top:6px;position:relative;z-index:2;
+  text-transform:uppercase;
+  background:linear-gradient(180deg,#fff6d8 0%, var(--gold-light) 35%, var(--gold) 70%, var(--gold-deep) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 2px 16px rgba(201,151,31,.3);
+}
+.brand-tag{
+  margin:18px auto 0;max-width:680px;color:var(--steel);font-size:15px;line-height:1.7;
+  position:relative;z-index:2;
+}
+
+/* ============ AAA+ RANK BADGE ============ */
+.aaa-badge{
+  display:inline-flex;align-items:center;gap:6px;margin:14px auto 0;padding:7px 18px;
+  border-radius:30px;position:relative;z-index:2;
+  background:linear-gradient(180deg,#3a2e10,#1a1305);
+  border:1px solid rgba(247,224,138,.55);
+  box-shadow:0 0 0 1px rgba(201,151,31,.25) inset, 0 6px 22px rgba(201,151,31,.35);
+}
+.aaa-badge span{
+  font-family:var(--font-display);font-weight:800;letter-spacing:2.5px;font-size:13px;
+  background:linear-gradient(180deg,#fff6d8 0%, var(--gold-light) 40%, var(--gold) 75%, var(--gold-deep) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 14px rgba(247,224,138,.5);
+}
+
+/* ============ AVATAR / GALLERY CAROUSEL ============ */
+.gallery-stage{
+  position:relative;width:200px;margin:0 auto 14px;z-index:2;
+}
+.gallery-frame{
+  position:relative;width:128px;height:128px;margin:0 auto;border-radius:50%;
+  overflow:hidden;border:3px solid var(--gold);
+  box-shadow:0 0 0 5px rgba(255,253,246,.9), 0 0 22px rgba(201,151,31,.55);
+}
+.gallery-track{display:flex;width:100%;height:100%;transition:transform .5s ease;}
+.gallery-slide{
+  flex:0 0 100%;width:100%;height:100%;background:#fbf6e6;
+  display:flex;align-items:center;justify-content:center;
+  font-size:38px;color:rgba(201,151,31,.5);
+  background-size:cover;background-position:center;
+}
+.gallery-nav{
+  position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;
+  background:rgba(26,19,5,.55);color:#fff;border:none;font-size:13px;display:flex;align-items:center;
+  justify-content:center;transition:background .2s ease;
+}
+.gallery-nav:hover{background:rgba(26,19,5,.85);}
+.gallery-nav.prev{left:-6px;}
+.gallery-nav.next{right:-6px;}
+.gallery-dots{display:flex;justify-content:center;gap:5px;margin-top:8px;}
+.gallery-dot{width:6px;height:6px;border-radius:50%;background:rgba(201,151,31,.3);}
+.gallery-dot.active{background:var(--gold);}
+.gallery-upload-label{
+  display:flex;align-items:center;justify-content:center;gap:5px;margin:9px auto 0;width:fit-content;
+  padding:6px 14px;border-radius:20px;border:1px dashed var(--gold);color:var(--gold-deep);
+  font-size:11.5px;font-weight:700;background:#fffaf0;transition:all .2s ease;
+}
+.gallery-upload-label:hover{background:var(--gold);color:#1a1305;border-style:solid;}
+
+/* ============ HOT TESTS GRID ============ */
+.hot-tests-card{
+  background:linear-gradient(180deg, var(--card), #fffaf6);
+  border:1px solid var(--card-line);border-radius:18px;padding:26px 28px;margin-top:22px;
+}
+.hot-tests-head h3{
+  font-family:var(--font-display);color:var(--gold-deep);font-size:17px;letter-spacing:.5px;margin:0 0 6px;
+}
+.hot-tests-head p{color:var(--steel);font-size:13px;margin:0 0 16px;line-height:1.6;}
+.hot-tests-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+.hot-test-card{
+  position:relative;display:flex;align-items:center;gap:10px;text-decoration:none;
+  background:#fffaf0;border:1px solid rgba(201,151,31,.28);border-radius:14px;padding:12px 14px;
+  transition:all .2s ease;
+}
+.hot-test-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,151,31,.22);}
+.hot-test-card .htc-emoji{font-size:24px;flex-shrink:0;}
+.hot-test-card .htc-name{font-size:13px;font-weight:700;color:#3a3220;line-height:1.35;}
+.hot-test-card .htc-badges{display:flex;gap:4px;margin-top:4px;}
+.htc-badge{font-size:9px;font-weight:800;letter-spacing:.4px;padding:2px 6px;border-radius:8px;text-transform:uppercase;}
+.htc-badge.free{background:rgba(30,132,73,.14);color:var(--emerald);}
+.htc-badge.hot{background:rgba(192,57,43,.12);color:var(--crimson);}
+.htc-share{
+  margin-left:auto;flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1px solid rgba(201,151,31,.4);
+  background:#fff;color:var(--gold-deep);font-size:12px;display:flex;align-items:center;justify-content:center;
+}
+.htc-share:hover{background:var(--gold);color:#1a1305;}
+.hot-tests-footer{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px;}
+
+/* ============ FOOTER LINKS ============ */
+.foot-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:8px;}
+.foot-links a{
+  color:var(--gold-deep);font-weight:700;font-size:12.5px;text-decoration:none;letter-spacing:.4px;
+  border-bottom:1px solid rgba(201,151,31,.4);padding-bottom:1px;
+}
+.foot-links a:hover{color:var(--gold);border-color:var(--gold);}
+
+/* ============ DESCRIPTION ============ */
+.desc-card{
+  background:linear-gradient(180deg, var(--card), #fffaf6);
+  border:1px solid var(--card-line);border-radius:18px;
+  padding:30px 32px;margin:36px 0 28px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.desc-card h2{
+  font-family:var(--font-display);color:var(--gold-deep);font-size:20px;letter-spacing:1.5px;
+  margin:0 0 12px;text-transform:uppercase;
+}
+.desc-card p{color:#4a3f28;line-height:1.85;font-size:15px;margin:0 0 10px;}
+.desc-card p strong{color:var(--gold-deep);}
+
+/* metric grid */
+.metric-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:10px;margin-top:18px;
+}
+.metric-pill{
+  background:rgba(201,151,31,0.07);border:1px solid rgba(201,151,31,0.25);
+  border-radius:10px;padding:10px 12px;font-size:12.5px;color:#3a3220;font-weight:600;
+  display:flex;align-items:center;gap:8px;transition:transform .2s ease, background .2s ease;
+}
+.metric-pill:hover{transform:translateY(-2px);background:rgba(201,151,31,0.14);}
+.metric-pill .num{
+  font-family:var(--font-display);font-weight:800;color:var(--gold);font-size:13px;
+  min-width:20px;
+}
+
+/* ============ MARQUEE BANNER ============ */
+.banner{
+  background:linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-light), var(--gold), var(--gold-deep));
+  background-size:300% 100%;
+  animation:bannerShift 6s linear infinite;
+  color:#241a02;font-weight:800;font-family:var(--font-display);
+  letter-spacing:1.5px;padding:13px 0;overflow:hidden;white-space:nowrap;
+  border-radius:12px;margin:24px 0;box-shadow:0 8px 26px rgba(201,151,31,.25);
+}
+@keyframes bannerShift{0%{background-position:0% 50%;}100%{background-position:300% 50%;}}
+.banner-track{display:inline-block;padding-left:100%;animation:scrollLeft 16s linear infinite;}
+@keyframes scrollLeft{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
+
+/* ============ FORM ============ */
+.form-card{
+  background:var(--card);border:1px solid var(--card-line);border-radius:18px;
+  padding:28px 32px;margin-bottom:22px;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px;}
+@media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+.field label{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:1px;color:var(--steel);margin-bottom:7px;font-weight:700;}
+.field input, .field select{
+  width:100%;background:#fbf6e6;border:1px solid rgba(201,151,31,0.3);border-radius:10px;
+  padding:12px 14px;color:var(--cream);font-size:14.5px;outline:none;transition:border .2s ease, box-shadow .2s ease;
+}
+.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,31,0.2);}
+
+.voice-row{display:flex;gap:18px;flex-wrap:wrap;align-items:end;margin-top:6px;}
+.voice-row .field{flex:1;min-width:220px;}
+.tts-controls{display:flex;gap:8px;}
+.ctl-btn{
+  width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,151,31,0.4);
+  background:#fbf6e6;color:var(--gold-deep);font-size:16px;display:flex;align-items:center;justify-content:center;
+  transition:all .2s ease;
+}
+.ctl-btn:hover{background:var(--gold);color:#1a1305;transform:scale(1.07);}
+.ctl-btn.on{background:var(--gold);color:#1a1305;box-shadow:0 0 14px rgba(201,151,31,.7);}
+
+.start-btn{
+  display:block;width:100%;margin-top:24px;padding:18px;border:none;border-radius:14px;
+  background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%, var(--gold-deep));
+  color:#1c1404;font-family:var(--font-display);font-weight:800;font-size:19px;letter-spacing:2px;
+  text-transform:uppercase;box-shadow:0 14px 34px rgba(201,151,31,.35);
+  transition:transform .2s ease, box-shadow .2s ease;
+  position:relative;overflow:hidden;
+}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(201,151,31,.5);}
+.start-btn:active{transform:translateY(0);}
+.start-btn::after{
+  content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
+  transform:skewX(-20deg);animation:shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer{0%{left:-60%;}50%{left:130%;}100%{left:130%;}}
+
+.hint{font-size:12px;color:var(--steel);margin-top:8px;text-align:center;}
+
+/* ============ TEST SCREEN ============ */
+.test-shell{max-width:760px;margin:0 auto;padding:30px 20px 70px;}
+.test-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.progress-wrap{flex:1;min-width:200px;}
+.progress-label{font-size:12px;color:var(--steel);margin-bottom:6px;letter-spacing:.5px;}
+.progress-bar{height:8px;background:#fbf6e6;border-radius:6px;overflow:hidden;border:1px solid rgba(201,151,31,.25);}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));width:1%;transition:width .4s ease;}
+.score-tag{font-family:var(--font-display);font-weight:800;color:var(--gold-deep);font-size:13px;letter-spacing:1px;white-space:nowrap;}
+
+.q-card{
+  background:var(--card);border:1px solid var(--card-line);border-radius:18px;padding:30px 30px 26px;
+  box-shadow:0 18px 44px rgba(0,0,0,.4);
+}
+.q-cat{
+  display:inline-block;background:rgba(201,151,31,0.14);color:var(--gold-deep);
+  font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 12px;border-radius:20px;margin-bottom:14px;border:1px solid rgba(201,151,31,.3);
+}
+.q-text{font-size:18px;line-height:1.65;color:var(--cream);margin-bottom:24px;font-weight:500;}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;background:#fbf6e6;border:1px solid rgba(201,151,31,.2);
+  border-radius:12px;padding:14px 16px;margin-bottom:10px;font-size:14.5px;line-height:1.55;
+  transition:all .18s ease;
+}
+.opt:hover{border-color:var(--gold);background:rgba(201,151,31,.07);}
+.opt.selected{border-color:var(--gold);background:rgba(201,151,31,.16);box-shadow:0 0 0 2px rgba(201,151,31,.25);}
+.opt.correct{border-color:var(--emerald);background:rgba(39,174,96,.16);}
+.opt.incorrect{border-color:var(--crimson);background:rgba(192,57,43,.16);}
+.opt-letter{
+  width:26px;height:26px;border-radius:50%;background:rgba(201,151,31,.18);color:var(--gold-deep);
+  font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+
+.q-controls{display:flex;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap;gap:12px;}
+.next-btn{
+  padding:12px 28px;border:none;border-radius:10px;background:linear-gradient(180deg,var(--gold-light),var(--gold));
+  color:#1c1404;font-weight:800;font-size:14.5px;letter-spacing:1px;text-transform:uppercase;
+  box-shadow:0 8px 20px rgba(201,151,31,.3);transition:transform .15s ease;
+}
+.next-btn:hover{transform:translateY(-2px);}
+.next-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+
+/* ============ RESULTS ============ */
+.results-shell{max-width:820px;margin:0 auto;padding:50px 20px 80px;text-align:center;}
+.results-shell h1{font-family:var(--font-display);font-size:34px;color:var(--gold-deep);letter-spacing:2px;margin-bottom:6px;}
+.results-shell .sub{color:var(--steel);margin-bottom:30px;font-size:14.5px;}
+.big-score{
+  font-family:var(--font-display);font-weight:900;font-size:64px;
+  background:linear-gradient(180deg,#fff6d8,var(--gold-light),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:4px;
+}
+.encourage-box{
+  background:var(--card);border:1px solid var(--card-line);border-radius:16px;padding:24px 28px;
+  text-align:left;line-height:1.8;color:#3a3220;font-size:14.5px;margin:24px 0;
+}
+.cat-breakdown{display:grid;gap:12px;text-align:left;margin:26px 0;}
+.cat-row{display:grid;grid-template-columns:140px 1fr 50px;align-items:center;gap:12px;font-size:13px;}
+.cat-name{color:var(--cream);font-weight:600;}
+.cat-bar-bg{height:10px;background:#fbf6e6;border-radius:6px;overflow:hidden;border:1px solid rgba(201,151,31,.2);}
+.cat-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));border-radius:6px;transition:width .8s ease;}
+.cat-pct{color:var(--gold-deep);font-weight:700;text-align:right;}
+
+.btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
+.pill-btn{
+  padding:13px 26px;border-radius:30px;border:1px solid var(--gold);background:transparent;
+  color:var(--gold-deep);font-weight:700;font-size:13.5px;letter-spacing:.6px;transition:all .2s ease;
+}
+.pill-btn.solid{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:#1c1404;border:none;}
+.pill-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,151,31,.3);}
+
+/* ============ CERTIFICATE ============ */
+.cert-shell{max-width:920px;margin:0 auto;padding:46px 20px 80px;text-align:center;}
+#certCanvas{max-width:100%;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);border:1px solid var(--card-line);}
+
+/* ============ EMBED / API ============ */
+.embed-card{
+  background:var(--card);border:1px solid var(--card-line);border-radius:16px;padding:26px 28px;margin-top:30px;text-align:left;
+}
+.embed-card h3{font-family:var(--font-display);color:var(--gold-deep);font-size:16px;letter-spacing:1px;margin:0 0 10px;}
+.embed-card p{color:var(--steel);font-size:13px;line-height:1.7;margin:0 0 12px;}
+.code-box{
+  background:#f7f0db;border:1px solid rgba(201,151,31,.25);border-radius:10px;padding:14px 16px;
+  font-family:'Courier New',monospace;font-size:12px;color:#7a5a10;white-space:pre-wrap;word-break:break-all;
+  max-height:150px;overflow:auto;margin-bottom:10px;
+}
+.copy-btn{
+  padding:9px 18px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--gold-deep);
+  font-size:12.5px;font-weight:700;transition:all .2s ease;
+}
+.copy-btn:hover{background:var(--gold);color:#1a1305;}
+
+footer.foot{text-align:center;color:#56607c;font-size:12px;padding:30px 10px 50px;}
+
+/* responsive */
+@media(max-width:480px){
+  .wrap{padding:0 14px 60px;}
+  .desc-card,.form-card{padding:22px 18px;}
+  .q-card{padding:22px 18px;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+
+<!-- ============================================================ HOME SCREEN ============================================================ -->
+<section id="screen-home" class="screen active">
+
+  <div class="langbar" id="langBar">
+    <div class="social-actions" id="socialActions">
+      <button class="action-btn" id="likeBtn" title="Like">👍 <span id="likeCount">0</span></button>
+      <button class="action-btn" id="blessBtn" data-i18n="blessBtn">💬 Bless</button>
+      <button class="action-btn" id="favBtn" data-i18n="favBtn">⭐ Save</button>
+      <button class="action-btn" id="shareTopBtn" data-i18n="shareBtn">🔗 Share</button>
+    </div>
+    <div class="lang-group" id="langGroup"></div>
+  </div>
+
+  <div class="wrap">
+
+    <div class="hero">
+      <div class="gallery-stage" id="galleryStage">
+        <div class="gallery-frame">
+          <div class="gallery-track" id="galleryTrack">
+            <div class="gallery-slide" id="gallerySlideDefault">📷</div>
+          </div>
+          <button class="gallery-nav prev" id="galleryPrev" style="display:none">‹</button>
+          <button class="gallery-nav next" id="galleryNext" style="display:none">›</button>
+        </div>
+        <div class="gallery-dots" id="galleryDots"></div>
+        <label class="gallery-upload-label" for="galleryUpload" data-i18n="uploadBtn">＋ Upload Photos</label>
+        <input type="file" id="galleryUpload" accept="image/*" multiple style="display:none">
+      </div>
+
+      <div class="trophy-stage">
+        <div class="trophy-glow"></div>
+        <svg class="trophy-svg" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fffbe8"/>
+              <stop offset="16%" stop-color="#fce9a0"/>
+              <stop offset="36%" stop-color="#e9c25a"/>
+              <stop offset="55%" stop-color="#c9971f"/>
+              <stop offset="75%" stop-color="#a87a14"/>
+              <stop offset="100%" stop-color="#7a560c"/>
+            </linearGradient>
+            <linearGradient id="goldShine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="32%" stop-color="#ffffff" stop-opacity="0.9"/>
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="goldBase" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f3cd5c"/>
+              <stop offset="50%" stop-color="#ab7e16"/>
+              <stop offset="100%" stop-color="#6b4a08"/>
+            </linearGradient>
+          </defs>
+          <rect x="52" y="206" width="96" height="17" rx="4" fill="url(#goldBase)"/>
+          <rect x="74" y="178" width="52" height="30" fill="url(#goldBase)"/>
+          <rect x="92" y="148" width="16" height="32" fill="url(#goldBody)"/>
+          <path d="M48 50 h104 v44 c0 38 -26 64 -52 64 s-52 -26 -52 -64 z" fill="url(#goldBody)"/>
+          <path d="M48 62 c-28 -2 -42 16 -36 38 c5 18 22 28 40 25 l1 -16 c-12 1 -22 -6 -25 -16 c-4 -12 4 -22 19 -22 z" fill="url(#goldBody)"/>
+          <path d="M152 62 c28 -2 42 16 36 38 c-5 18 -22 28 -40 25 l-1 -16 c12 1 22 -6 25 -16 c4 -12 -4 -22 -19 -22 z" fill="url(#goldBody)"/>
+          <ellipse cx="100" cy="50" rx="52" ry="9" fill="url(#goldBody)"/>
+          <ellipse cx="100" cy="50" rx="52" ry="9" fill="none" stroke="#fffbe8" stroke-width="1.4" opacity="0.55"/>
+          <path d="M48 50 h104 v44 c0 38 -26 64 -52 64 s-52 -26 -52 -64 z" fill="url(#goldShine)" opacity="0.55"/>
+        </svg>
+      </div>
+
+      <div class="brand-title">aeExam</div>
+      <div class="brand-sub" data-i18n="brandFull">General Aptitude Assessment</div>
+      <div class="aaa-badge"><span data-i18n="rankLabel">AAA+ Certified Excellence</span></div>
+      <p class="brand-tag" data-i18n="heroTag">An internationally-styled certification benchmark for gifted young learners — measuring how a mind reasons, reads, and connects ideas across every core discipline.</p>
+    </div>
+
+    <div class="desc-card">
+      <h2 data-i18n="aboutTitle">Why aeExam Matters</h2>
+      <p data-i18n="aboutP1"><strong>aeExam</strong> is a comprehensive 100-question diagnostic built for academically curious students entering high school. Unlike a single-subject quiz, it profiles a learner across reasoning, literacy, and twelve foundational disciplines in one sitting, producing a certified skill snapshot that families, mentors, and enrichment programs can trust.</p>
+      <p data-i18n="aboutP2">Each completed assessment generates a personalized, encouragement-driven report and an animated digital certificate — a milestone worth celebrating, sharing, and building on.</p>
+
+      <h2 style="margin-top:22px" data-i18n="metricsTitle">20+ Indicators Measured</h2>
+      <div class="metric-grid" id="metricGrid"></div>
+    </div>
+
+    <div class="banner"><div class="banner-track" id="bannerTrack"></div></div>
+
+    <div class="form-card">
+      <h2 style="font-family:var(--font-display);color:var(--gold-deep);font-size:18px;letter-spacing:1px;margin:0 0 18px;" data-i18n="setupTitle">Begin Your Certification</h2>
+      <div class="form-row">
+        <div class="field">
+          <label data-i18n="nameLabel">Candidate Name</label>
+          <input type="text" id="candidateName" placeholder="Enter full name" data-i18n-ph="namePh">
+        </div>
+        <div class="field">
+          <label data-i18n="dateLabel">Test Date</label>
+          <input type="date" id="candidateDate">
+        </div>
+      </div>
+
+      <div class="voice-row">
+        <div class="field">
+          <label data-i18n="voiceLabel">Narration Voice (American English)</label>
+          <select id="voiceSelect"></select>
+        </div>
+        <div class="tts-controls">
+          <button class="ctl-btn" id="homePlayBtn" title="Play narration">▶</button>
+          <button class="ctl-btn" id="homePauseBtn" title="Pause narration">❚❚</button>
+          <button class="ctl-btn" id="homeStopBtn" title="Stop narration">■</button>
+        </div>
+      </div>
+      <p class="hint" data-i18n="voiceHint">Enable narration to have every screen — including each test question — read aloud automatically as you progress.</p>
+
+      <button class="start-btn" id="startTestBtn" data-i18n="startBtn">Begin aeExam Test →</button>
+      <p class="hint" data-i18n="startHint">100 questions · English only · Approx. 35–50 minutes · You may restart anytime.</p>
+
+      <div class="hot-tests-card">
+        <div class="hot-tests-head">
+          <h3 data-i18n="hotTestsTitle">🔥 9 Popular Free Tests — All 100% Free, Forever</h3>
+          <p data-i18n="hotTestsSub">Every test below is free to take. Share with friends and family to keep unlocking more!</p>
+        </div>
+        <div class="hot-tests-grid" id="hotTestsGrid"></div>
+        <div class="hot-tests-footer">
+          <button class="pill-btn" id="inviteFriendsBtn" data-i18n="inviteBtn">👥 Invite Friends</button>
+          <button class="pill-btn" id="memoBtn" data-i18n="memoBtn">📌 My Saved Tests</button>
+          <button class="pill-btn" id="boardBtn" data-i18n="boardBtn">📝 Message Board</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="embed-card">
+      <h3 data-i18n="embedTitle">For Developers — Embed aeExam on Your Site</h3>
+      <p data-i18n="embedP">Drop this iframe snippet into any page to host the full aeExam test. Listen for the <code>aeexam:complete</code> postMessage event to receive the candidate's score, category breakdown, and certificate data in your own application.</p>
+      <div class="code-box" id="embedCode">&lt;iframe src="https://your-domain.com/scat-genius-test.html"
+  width="100%" height="900" style="border:0;border-radius:14px;"
+  title="aeExam Genius Youth Ability Test"&gt;&lt;/iframe&gt;
+
+&lt;script&gt;
+window.addEventListener('message', function(e){
+  if (e.data && e.data.type === 'aeexam:complete') {
+    console.log('aeExam result:', e.data.payload);
+    // payload = { name, date, scorePercent, totalCorrect, totalQuestions, categoryScores }
+  }
+});
+&lt;/script&gt;</div>
+      <button class="copy-btn" id="copyEmbedBtn" data-i18n="copyBtn">Copy Embed Code</button>
+    </div>
+
+  </div>
+
+  <footer class="foot">
+    <div class="foot-links">
+      <a href="https://aeexam.com" target="_blank" rel="noopener">aeExam.com</a>
+      <a href="https://ae.email" target="_blank" rel="noopener">ae.email</a>
+      <a href="https://ae.market" target="_blank" rel="noopener">ae.market</a>
+    </div>
+    <span data-i18n="footTagline">aeExam — General Aptitude Assessment · A simulated enrichment assessment for educational use.</span>
+  </footer>
+</section>
+
+<!-- ============================================================ TEST SCREEN ============================================================ -->
+<section id="screen-test" class="screen">
+  <div class="test-shell">
+    <div class="test-top">
+      <div class="progress-wrap">
+        <div class="progress-label" id="progressLabel">Question 1 of 100</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="score-tag" id="liveScore">Score: 0</div>
+      <div class="tts-controls">
+        <button class="ctl-btn" id="testPlayBtn" title="Play narration">▶</button>
+        <button class="ctl-btn" id="testPauseBtn" title="Pause narration">❚❚</button>
+        <button class="ctl-btn" id="testStopBtn" title="Stop narration">■</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-cat" id="qCat">CATEGORY</div>
+      <div class="q-text" id="qText">Question text appears here.</div>
+      <div id="qOptions"></div>
+      <div class="q-controls">
+        <button class="pill-btn" id="quitBtn">⟵ Exit to Home</button>
+        <button class="next-btn" id="nextBtn" disabled>Next Question →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ RESULTS SCREEN ============================================================ -->
+<section id="screen-results" class="screen">
+  <div class="results-shell">
+    <h1>Assessment Complete</h1>
+    <div class="sub" id="resultsCandidateLine">Candidate · Date</div>
+    <div class="big-score" id="bigScore">0%</div>
+    <div class="sub" id="scoreFraction">0 of 100 correct</div>
+
+    <div class="encourage-box" id="encourageBox"></div>
+
+    <h2 style="font-family:var(--font-display);color:var(--gold-deep);font-size:16px;letter-spacing:1px;text-align:left;margin-top:30px;">Category Breakdown</h2>
+    <div class="cat-breakdown" id="catBreakdown"></div>
+
+    <div class="btn-row">
+      <button class="pill-btn solid" id="viewCertBtn">View Animated Certificate 🏆</button>
+      <button class="pill-btn" id="retakeBtn">Retake Test</button>
+      <button class="pill-btn" id="homeFromResultsBtn">Back to Home</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CERTIFICATE SCREEN ============================================================ -->
+<section id="screen-cert" class="screen">
+  <div class="cert-shell">
+    <h1 style="font-family:var(--font-display);color:var(--gold-deep);font-size:28px;letter-spacing:2px;margin-bottom:20px;">Your aeExam Certificate</h1>
+    <canvas id="certCanvas" width="1200" height="850"></canvas>
+    <div class="btn-row">
+      <button class="pill-btn solid" id="downloadCertBtn">⬇ Download Certificate</button>
+      <button class="pill-btn" id="shareCertBtn">↗ Share / Claim</button>
+      <button class="pill-btn" id="retakeFromCertBtn">Retake Test</button>
+      <button class="pill-btn" id="homeFromCertBtn">Back to Home</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+
+/* ======================================================================
+   I18N — homepage text only (test content stays English regardless)
+====================================================================== */
+const LANGS = {
+  en:{flag:"EN",name:"English"},
+  zh:{flag:"中文",name:"Chinese"},
+  es:{flag:"ES",name:"Español"},
+  fr:{flag:"FR",name:"Français"},
+  de:{flag:"DE",name:"Deutsch"},
+  ja:{flag:"日本語",name:"Japanese"}
+};
+
+const I18N = {
+en:{
+  heroTag:"An internationally-styled certification benchmark for gifted young learners — measuring how a mind reasons, reads, and connects ideas across every core discipline.",
+  aboutTitle:"Why aeExam Matters",
+  aboutP1:"aeExam is a comprehensive 100-question diagnostic built for academically curious students entering high school. Unlike a single-subject quiz, it profiles a learner across reasoning, literacy, and twelve foundational disciplines in one sitting, producing a certified skill snapshot that families, mentors, and enrichment programs can trust.",
+  aboutP2:"Each completed assessment generates a personalized, encouragement-driven report and an animated digital certificate — a milestone worth celebrating, sharing, and building on.",
+  metricsTitle:"20+ Indicators Measured",
+  setupTitle:"Begin Your Certification",
+  nameLabel:"Candidate Name", namePh:"Enter full name", dateLabel:"Test Date",
+  voiceLabel:"Narration Voice (American English)",
+  voiceHint:"Enable narration to have every screen — including each test question — read aloud automatically as you progress.",
+  startBtn:"Begin aeExam Test →",
+  startHint:"100 questions · English only · Approx. 35–50 minutes · You may restart anytime.",
+  embedTitle:"For Developers — Embed aeExam on Your Site",
+  embedP:"Drop this iframe snippet into any page to host the full aeExam test. Listen for the aeexam:complete postMessage event to receive the candidate's score, category breakdown, and certificate data in your own application.",
+  copyBtn:"Copy Embed Code",
+  brandFull:"General Aptitude Assessment", rankLabel:"AAA+ Certified Excellence",
+  blessBtn:"💬 Bless", favBtn:"⭐ Save", shareBtn:"🔗 Share", uploadBtn:"＋ Upload Photos",
+  hotTestsTitle:"🔥 9 Popular Free Tests — All 100% Free, Forever",
+  hotTestsSub:"Every test below is free to take. Share with friends and family to keep unlocking more!",
+  inviteBtn:"👥 Invite Friends", memoBtn:"📌 My Saved Tests", boardBtn:"📝 Message Board",
+  footTagline:"aeExam — General Aptitude Assessment · A simulated enrichment assessment for educational use.",
+  hotTests:["aeExam General Assessment","IQ Speed Test","Logic Puzzle Challenge","EQ Genius Test","Personality Type Test","Vocabulary Power Test","Creativity Spark Test","Focus & Attention Test","Memory Master Test"],
+  banner:"🏆 WELCOME, FUTURE GENIUS — YOUR CERTIFICATION JOURNEY STARTS NOW 🏆   ✦   100 QUESTIONS · 13 DISCIPLINES · ONE CERTIFICATE OF DISTINCTION   ✦   ",
+  metrics:["Logical Reasoning","Reading Comprehension","Mathematical Fluency","Physical Science","Chemical Science","Biological Science","Electrical Concepts","Astronomy Awareness","Geographic Knowledge","Health & Medicine","Economic Literacy","Historical Knowledge","Social Awareness","Critical Thinking","Pattern Recognition","Vocabulary Range","Inference Skill","Attention to Detail","Conceptual Memory","Cross-Disciplinary Synthesis","Time Management","Academic Confidence"]
+},
+zh:{
+  heroTag:"一项面向资优青少年的国际化能力认证基准测试 — 衡量一个孩子如何在各个核心学科中进行推理、阅读和知识联结。",
+  aboutTitle:"为什么 aeExam 很重要",
+  aboutP1:"aeExam 是一套为即将升入高中、学习好奇心强的学生设计的综合性100题诊断测试。它不同于单科测验，而是在一次测试中全面评估推理能力、阅读素养以及十二个基础学科的掌握情况，生成一份家长、导师和拓展教育项目都信赖的能力认证报告。",
+  aboutP2:"每次完成测试后，系统都会生成一份个性化、以鼓励为导向的分析报告，以及一张可分享的动态电子证书 — 这是值得庆祝并继续成长的里程碑。",
+  metricsTitle:"20余项能力指标测评",
+  setupTitle:"开始你的认证之旅",
+  nameLabel:"考生姓名", namePh:"请输入姓名", dateLabel:"测试日期",
+  voiceLabel:"朗读声音（美式英语）",
+  voiceHint:"开启朗读后，每个页面（包括每道测试题）都会在你浏览时自动朗读。",
+  startBtn:"开始 aeExam 测试 →",
+  startHint:"共100题 · 全英文 · 约需35-50分钟 · 可随时重新测试。",
+  embedTitle:"开发者专区 — 将 aeExam 嵌入您的网站",
+  embedP:"将以下iframe代码粘贴到任意页面即可托管完整的aeExam测试。监听 aeexam:complete 消息事件即可在您自己的应用中获取考生分数、各科目细分及证书数据。",
+  copyBtn:"复制嵌入代码",
+  brandFull:"aeExam 通识测评", rankLabel:"AAA+ 尊享认证",
+  blessBtn:"💬 留言祝福", favBtn:"⭐ 收藏", shareBtn:"🔗 转发", uploadBtn:"＋ 上传照片",
+  hotTestsTitle:"🔥 9大热门免费测试 — 永久免费",
+  hotTestsSub:"以下所有测试完全免费。分享给亲友，一起解锁更多乐趣！",
+  inviteBtn:"👥 邀请好友", memoBtn:"📌 我的收藏", boardBtn:"📝 留言板",
+  footTagline:"aeExam 通识测评 · 模拟拓展能力测评，仅供教育用途。",
+  hotTests:["aeExam 通识测评","IQ闪电测试","逻辑谜题挑战","情商天才测试","性格类型测试","词汇力测试","创造力测试","专注力测试","记忆力大师测试"],
+  banner:"🏆 欢迎你，未来的天才少年 — 你的认证之旅现在开始 🏆   ✦   100道题目 · 13个学科 · 一张荣誉证书   ✦   ",
+  metrics:["逻辑推理","阅读理解","数学运算能力","物理学常识","化学常识","生物学常识","电学概念","天文学认知","地理知识","健康与医学","经济学素养","历史知识","社会认知","批判性思维","模式识别","词汇量","推理能力","细节观察力","概念记忆力","跨学科综合力","时间管理","学习自信心"]
+},
+es:{
+  heroTag:"Un examen de certificación de estilo internacional para jóvenes talentosos — que mide cómo razona, lee y conecta ideas una mente en cada disciplina fundamental.",
+  aboutTitle:"Por Qué Importa aeExam",
+  aboutP1:"aeExam es un diagnóstico integral de 100 preguntas diseñado para estudiantes académicamente curiosos que ingresan a la escuela secundaria. A diferencia de un examen de una sola materia, evalúa el razonamiento, la lectura y doce disciplinas fundamentales en una sola sesión, generando un perfil certificado que familias y mentores pueden confiar.",
+  aboutP2:"Cada evaluación completada genera un informe personalizado y alentador, junto con un certificado digital animado — un logro que vale la pena celebrar y compartir.",
+  metricsTitle:"Más de 20 Indicadores Evaluados",
+  setupTitle:"Comienza Tu Certificación",
+  nameLabel:"Nombre del Candidato", namePh:"Ingrese el nombre completo", dateLabel:"Fecha del Examen",
+  voiceLabel:"Voz de Narración (Inglés Americano)",
+  voiceHint:"Activa la narración para que cada pantalla — incluida cada pregunta del examen — se lea en voz alta automáticamente.",
+  startBtn:"Comenzar Examen aeExam →",
+  startHint:"100 preguntas · Solo en inglés · Aprox. 35–50 minutos · Puedes reiniciar en cualquier momento.",
+  embedTitle:"Para Desarrolladores — Integra aeExam en Tu Sitio",
+  embedP:"Coloca este código iframe en cualquier página para alojar el examen aeExam completo. Escucha el evento aeexam:complete para recibir la puntuación, el desglose por categoría y los datos del certificado.",
+  copyBtn:"Copiar Código",
+  brandFull:"Evaluación General de Aptitud", rankLabel:"Excelencia Certificada AAA+",
+  blessBtn:"💬 Felicitar", favBtn:"⭐ Guardar", shareBtn:"🔗 Compartir", uploadBtn:"＋ Subir Fotos",
+  hotTestsTitle:"🔥 9 Pruebas Gratuitas Populares — 100% Gratis, Para Siempre",
+  hotTestsSub:"Todas las pruebas a continuación son gratuitas. ¡Comparte con amigos y familiares para seguir desbloqueando más!",
+  inviteBtn:"👥 Invitar Amigos", memoBtn:"📌 Mis Pruebas Guardadas", boardBtn:"📝 Muro de Mensajes",
+  footTagline:"aeExam — Evaluación General de Aptitud · Una evaluación de enriquecimiento simulada para uso educativo.",
+  hotTests:["Evaluación General aeExam","Test de Velocidad IQ","Desafío de Lógica","Test de Inteligencia Emocional","Test de Tipo de Personalidad","Test de Vocabulario","Test de Creatividad","Test de Enfoque y Atención","Test de Memoria Maestra"],
+  banner:"🏆 BIENVENIDO, FUTURO GENIO — TU CERTIFICACIÓN COMIENZA AHORA 🏆   ✦   100 PREGUNTAS · 13 DISCIPLINAS · UN CERTIFICADO DE DISTINCIÓN   ✦   ",
+  metrics:["Razonamiento Lógico","Comprensión Lectora","Fluidez Matemática","Ciencia Física","Ciencia Química","Ciencia Biológica","Conceptos Eléctricos","Conciencia Astronómica","Conocimiento Geográfico","Salud y Medicina","Cultura Económica","Conocimiento Histórico","Conciencia Social","Pensamiento Crítico","Reconocimiento de Patrones","Vocabulario","Habilidad de Inferencia","Atención al Detalle","Memoria Conceptual","Síntesis Interdisciplinaria","Gestión del Tiempo","Confianza Académica"]
+},
+fr:{
+  heroTag:"Un test de certification de style international pour jeunes surdoués — mesurant comment un esprit raisonne, lit et relie les idées dans chaque discipline fondamentale.",
+  aboutTitle:"Pourquoi aeExam Compte",
+  aboutP1:"aeExam est un diagnostic complet de 100 questions conçu pour les élèves curieux entrant au lycée. Contrairement à un test à matière unique, il évalue le raisonnement, la littératie et douze disciplines fondamentales en une seule session, produisant un profil certifié auquel familles et mentors peuvent faire confiance.",
+  aboutP2:"Chaque évaluation terminée génère un rapport personnalisé et encourageant, ainsi qu'un certificat numérique animé — une étape à célébrer et à partager.",
+  metricsTitle:"Plus de 20 Indicateurs Mesurés",
+  setupTitle:"Commencez Votre Certification",
+  nameLabel:"Nom du Candidat", namePh:"Entrez le nom complet", dateLabel:"Date du Test",
+  voiceLabel:"Voix de Narration (Anglais Américain)",
+  voiceHint:"Activez la narration pour que chaque écran — y compris chaque question — soit lu automatiquement à voix haute.",
+  startBtn:"Commencer le Test aeExam →",
+  startHint:"100 questions · Anglais uniquement · Environ 35–50 minutes · Vous pouvez recommencer à tout moment.",
+  embedTitle:"Pour Développeurs — Intégrez aeExam sur Votre Site",
+  embedP:"Insérez ce code iframe sur n'importe quelle page pour héberger le test aeExam complet. Écoutez l'événement aeexam:complete pour recevoir le score, la répartition par catégorie et les données du certificat.",
+  copyBtn:"Copier le Code",
+  brandFull:"Évaluation Générale d'Aptitude", rankLabel:"Excellence Certifiée AAA+",
+  blessBtn:"💬 Féliciter", favBtn:"⭐ Enregistrer", shareBtn:"🔗 Partager", uploadBtn:"＋ Téléverser des Photos",
+  hotTestsTitle:"🔥 9 Tests Gratuits Populaires — 100 % Gratuits, Pour Toujours",
+  hotTestsSub:"Tous les tests ci-dessous sont gratuits. Partagez avec vos amis et votre famille pour débloquer encore plus !",
+  inviteBtn:"👥 Inviter des Amis", memoBtn:"📌 Mes Tests Enregistrés", boardBtn:"📝 Mur de Messages",
+  footTagline:"aeExam — Évaluation Générale d'Aptitude · Une évaluation d'enrichissement simulée à usage éducatif.",
+  hotTests:["Évaluation Générale aeExam","Test de Vitesse QI","Défi de Logique","Test de QE Génie","Test de Type de Personnalité","Test de Vocabulaire","Test de Créativité","Test de Concentration","Test de Maître de la Mémoire"],
+  banner:"🏆 BIENVENUE, FUTUR GÉNIE — VOTRE CERTIFICATION COMMENCE MAINTENANT 🏆   ✦   100 QUESTIONS · 13 DISCIPLINES · UN CERTIFICAT D'EXCELLENCE   ✦   ",
+  metrics:["Raisonnement Logique","Compréhension de Lecture","Fluidité Mathématique","Sciences Physiques","Sciences Chimiques","Sciences Biologiques","Concepts Électriques","Connaissance Astronomique","Connaissance Géographique","Santé et Médecine","Littératie Économique","Connaissance Historique","Conscience Sociale","Pensée Critique","Reconnaissance de Formes","Vocabulaire","Capacité d'Inférence","Souci du Détail","Mémoire Conceptuelle","Synthèse Interdisciplinaire","Gestion du Temps","Confiance Académique"]
+},
+de:{
+  heroTag:"Ein international gestalteter Zertifizierungsmaßstab für begabte junge Lernende — der misst, wie ein Verstand in jeder Kerndisziplin denkt, liest und Ideen verknüpft.",
+  aboutTitle:"Warum aeExam Wichtig Ist",
+  aboutP1:"aeExam ist ein umfassender Diagnosetest mit 100 Fragen für akademisch neugierige Schüler am Beginn der Oberstufe. Anders als ein Einzelfach-Quiz erfasst er Argumentation, Lesekompetenz und zwölf Grundlagendisziplinen in einer Sitzung und erstellt ein zertifiziertes Kompetenzprofil, dem Familien und Mentoren vertrauen können.",
+  aboutP2:"Jede abgeschlossene Bewertung erzeugt einen personalisierten, ermutigenden Bericht sowie ein animiertes digitales Zertifikat — ein Meilenstein, der gefeiert und geteilt werden kann.",
+  metricsTitle:"Über 20 Gemessene Indikatoren",
+  setupTitle:"Starten Sie Ihre Zertifizierung",
+  nameLabel:"Name des Kandidaten", namePh:"Vollständigen Namen eingeben", dateLabel:"Testdatum",
+  voiceLabel:"Vorlesestimme (Amerikanisches Englisch)",
+  voiceHint:"Aktivieren Sie die Vorlesefunktion, damit jeder Bildschirm — einschließlich jeder Testfrage — automatisch vorgelesen wird.",
+  startBtn:"aeExam-Test Starten →",
+  startHint:"100 Fragen · Nur Englisch · Ca. 35–50 Minuten · Sie können jederzeit neu starten.",
+  embedTitle:"Für Entwickler — aeExam auf Ihrer Website Einbetten",
+  embedP:"Fügen Sie dieses iframe-Snippet in jede Seite ein, um den vollständigen aeExam-Test zu hosten. Hören Sie auf das aeexam:complete-Ereignis, um Punktzahl, Kategorieaufschlüsselung und Zertifikatsdaten zu erhalten.",
+  copyBtn:"Code Kopieren",
+  brandFull:"Allgemeine Eignungsbewertung", rankLabel:"AAA+ Zertifizierte Exzellenz",
+  blessBtn:"💬 Glückwunsch", favBtn:"⭐ Speichern", shareBtn:"🔗 Teilen", uploadBtn:"＋ Fotos Hochladen",
+  hotTestsTitle:"🔥 9 Beliebte Kostenlose Tests — 100% Kostenlos, Für Immer",
+  hotTestsSub:"Alle untenstehenden Tests sind kostenlos. Teilen Sie sie mit Freunden und Familie, um noch mehr freizuschalten!",
+  inviteBtn:"👥 Freunde Einladen", memoBtn:"📌 Meine Gespeicherten Tests", boardBtn:"📝 Nachrichtenbrett",
+  footTagline:"aeExam — Allgemeine Eignungsbewertung · Eine simulierte Förderbewertung für Bildungszwecke.",
+  hotTests:["aeExam Allgemeine Bewertung","IQ-Schnelltest","Logik-Rätsel-Herausforderung","EQ-Genie-Test","Persönlichkeitstyp-Test","Wortschatz-Test","Kreativitäts-Test","Fokus & Aufmerksamkeit Test","Gedächtnismeister-Test"],
+  banner:"🏆 WILLKOMMEN, ZUKÜNFTIGES GENIE — IHRE ZERTIFIZIERUNG BEGINNT JETZT 🏆   ✦   100 FRAGEN · 13 DISZIPLINEN · EIN ZERTIFIKAT DER AUSZEICHNUNG   ✦   ",
+  metrics:["Logisches Denken","Leseverständnis","Mathematische Gewandtheit","Physikalische Wissenschaft","Chemische Wissenschaft","Biologische Wissenschaft","Elektrische Konzepte","Astronomisches Bewusstsein","Geografisches Wissen","Gesundheit & Medizin","Wirtschaftskompetenz","Historisches Wissen","Soziales Bewusstsein","Kritisches Denken","Mustererkennung","Wortschatz","Schlussfolgerungsfähigkeit","Liebe zum Detail","Konzeptionelles Gedächtnis","Fachübergreifende Synthese","Zeitmanagement","Akademisches Selbstvertrauen"]
+},
+ja:{
+  heroTag:"才能ある若い学習者のための国際基準の認定テスト — あらゆる主要科目において、子どもがどのように考え、読み、知識を結びつけるかを測定します。",
+  aboutTitle:"aeExamが重要な理由",
+  aboutP1:"aeExamは、高校進学を控えた知的好奇心の高い生徒のために設計された、100問からなる総合診断テストです。単一科目のクイズとは異なり、推論力・読解力、そして12の基礎科目を一度のセッションで評価し、ご家族やメンター、教育プログラムが信頼できる認定スキルプロファイルを作成します。",
+  aboutP2:"テスト完了後には、励ましを重視した個別分析レポートと、共有・ダウンロード可能なアニメーション電子証明書が生成されます — それは祝うべき、そしてさらなる成長への一里塚です。",
+  metricsTitle:"20以上の測定指標",
+  setupTitle:"認定テストを始めましょう",
+  nameLabel:"受験者氏名", namePh:"氏名を入力してください", dateLabel:"受験日",
+  voiceLabel:"読み上げ音声（アメリカ英語）",
+  voiceHint:"読み上げ機能をオンにすると、各画面（各問題を含む）が進行中に自動的に読み上げられます。",
+  startBtn:"aeExamテストを開始する →",
+  startHint:"全100問 · 英語のみ · 所要時間約35〜50分 · いつでも再受験可能です。",
+  embedTitle:"開発者向け — aeExamをサイトに埋め込む",
+  embedP:"このiframeコードを任意のページに貼り付けるだけで、aeExamテスト全体をホストできます。aeexam:completeイベントをリッスンして、受験者のスコア、カテゴリ別内訳、証明書データを取得できます。",
+  copyBtn:"コードをコピー",
+  brandFull:"総合適性評価", rankLabel:"AAA+ 認定エクセレンス",
+  blessBtn:"💬 応援する", favBtn:"⭐ 保存", shareBtn:"🔗 シェア", uploadBtn:"＋ 写真をアップロード",
+  hotTestsTitle:"🔥 人気無料テスト9選 — ずっと無料",
+  hotTestsSub:"以下のテストはすべて無料です。友達や家族とシェアして、もっと楽しもう！",
+  inviteBtn:"👥 友達を招待", memoBtn:"📌 保存したテスト", boardBtn:"📝 メッセージボード",
+  footTagline:"aeExam — 総合適性評価 · 教育目的のシミュレーション型能力評価です。",
+  hotTests:["aeExam 総合評価","IQスピードテスト","論理パズルチャレンジ","EQ天才テスト","性格タイプテスト","語彙力テスト","創造力テスト","集中力テスト","記憶力マスターテスト"],
+  banner:"🏆 ようこそ、未来の天才少年少女へ — あなたの認定の旅が今始まります 🏆   ✦   全100問 · 13科目 · 栄誉ある証明書   ✦   ",
+  metrics:["論理的推論","読解力","数学的処理能力","物理学の常識","化学の常識","生物学の常識","電気の概念","天文学の認識","地理の知識","健康と医学","経済リテラシー","歴史の知識","社会的認識","批判的思考力","パターン認識","語彙力","推論力","注意力・観察力","概念記憶力","学際的統合力","時間管理能力","学習への自信"]
+}
+};
+
+let currentLang = 'en';
+
+const HOT_TEST_META = [
+  {emoji:'🏆', slug:''},
+  {emoji:'⚡', slug:'iq-speed'},
+  {emoji:'🧩', slug:'logic-puzzle'},
+  {emoji:'💖', slug:'eq-genius'},
+  {emoji:'🎭', slug:'personality-type'},
+  {emoji:'📚', slug:'vocabulary-power'},
+  {emoji:'🎨', slug:'creativity-spark'},
+  {emoji:'🔍', slug:'focus-attention'},
+  {emoji:'🧠', slug:'memory-master'}
+];
+
+function applyI18n(){
+  const dict = I18N[currentLang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-ph');
+    if(dict[key]) el.setAttribute('placeholder', dict[key]);
+  });
+  // metric grid
+  const grid = document.getElementById('metricGrid');
+  grid.innerHTML = '';
+  dict.metrics.forEach((m,i)=>{
+    const pill = document.createElement('div');
+    pill.className = 'metric-pill';
+    pill.innerHTML = '<span class="num">'+String(i+1).padStart(2,'0')+'</span><span>'+m+'</span>';
+    grid.appendChild(pill);
+  });
+  // hot tests grid
+  const htGrid = document.getElementById('hotTestsGrid');
+  if(htGrid && dict.hotTests){
+    htGrid.innerHTML = '';
+    dict.hotTests.forEach((name,i)=>{
+      const meta = HOT_TEST_META[i] || {emoji:'✨', slug:''};
+      const url = meta.slug ? ('https://aeexam.com/tests/'+meta.slug+'-'+currentLang+'.html') : '#screen-home';
+      const a = document.createElement('a');
+      a.className = 'hot-test-card';
+      a.href = url;
+      if(meta.slug) a.target = '_blank';
+      a.rel = 'noopener';
+      a.innerHTML =
+        '<span class="htc-emoji">'+meta.emoji+'</span>'+
+        '<div><div class="htc-name">'+name+'</div>'+
+        '<div class="htc-badges"><span class="htc-badge free">FREE</span><span class="htc-badge hot">HOT</span></div></div>'+
+        '<button class="htc-share" type="button" title="Share">🔗</button>';
+      a.querySelector('.htc-share').onclick = (e)=>{
+        e.preventDefault(); e.stopPropagation();
+        shareContent(name, url);
+      };
+      htGrid.appendChild(a);
+    });
+  }
+  // banner — repeat text for seamless scroll
+  document.getElementById('bannerTrack').textContent = dict.banner + dict.banner;
+}
+
+function buildLangBar(){
+  const bar = document.getElementById('langGroup');
+  Object.keys(LANGS).forEach(code=>{
+    const b = document.createElement('button');
+    b.className = 'langbtn' + (code===currentLang ? ' active':'');
+    b.textContent = LANGS[code].flag;
+    b.onclick = ()=>{
+      currentLang = code;
+      document.querySelectorAll('.langbtn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      applyI18n();
+    };
+    bar.appendChild(b);
+  });
+}
+
+/* ======================================================================
+   QUESTION BANK — 100 items, English only, high-school-freshman level
+====================================================================== */
+const QUESTIONS = [
+/* ---- LOGIC (10) ---- */
+{c:"Logic",q:"If all roses in the garden are red, and Mary picked a flower from the garden that is not red, what can you logically conclude about the flower Mary picked from that garden?",o:["It is a rose","It is not a rose","It is a tulip","It does not exist"],a:1},
+{c:"Logic",q:"A sequence of numbers follows the pattern 2, 4, 8, 16, 32, where each term is created by doubling the previous term. What number should come next in this sequence after thirty-two?",o:["48","64","56","40"],a:1},
+{c:"Logic",q:"Tom is taller than Jake, and Jake is taller than Sam. If both of these statements are true, which of the following must also logically be true about the heights of these three boys?",o:["Sam is taller than Tom","Tom is taller than Sam","Jake is the tallest of all three","Sam is taller than Jake"],a:1},
+{c:"Logic",q:"All members of the school chess club practice every Tuesday afternoon. Lisa also practices on Tuesday afternoons. Based only on this information, can we logically conclude that Lisa is a member of the chess club?",o:["Yes, definitely","No, this conclusion is not logically guaranteed","Only if she owns a chess set","Only if she has won a match"],a:1},
+{c:"Logic",q:"Five friends are standing in a single line waiting for a bus. Anna is in front of Ben, Ben is in front of Carla, and Carla is in front of Dan. Who is standing closest to the front among these four friends?",o:["Dan","Carla","Ben","Anna"],a:3},
+{c:"Logic",q:"Suppose it is true that no fish can fly, and a creature swimming in front of you is suddenly seen flying through the air. What is the most logical conclusion you can draw about that flying creature?",o:["It is a fish","It is not a fish","It is definitely a bird","It cannot be determined at all"],a:1},
+{c:"Logic",q:"A simple rule states, 'If it rains today, the outdoor soccer game will be canceled.' Today the soccer game was not canceled and was played as scheduled. What can you logically conclude about today's weather?",o:["It rained today","It did not rain today","It might have rained today","The statement gives no information at all"],a:1},
+{c:"Logic",q:"Three boxes are labeled Apples, Oranges, and Mixed, but every single label on these boxes is known to be incorrect. You may pick exactly one fruit from one box to determine the true contents of all three boxes. Which box should you pick from first?",o:["The box labeled Apples","The box labeled Oranges","The box labeled Mixed","Any box works equally well"],a:2},
+{c:"Logic",q:"In a group of music students, everyone who plays the violin also plays the piano. Maria plays the piano very well but does not play the violin at all. What can be reasonably concluded about Maria's situation from these facts?",o:["She is part of the violin group","The given statement is logically contradictory","Nothing prevents this situation; it is logically consistent","She must secretly play another instrument"],a:2},
+{c:"Logic",q:"A farmer claims, 'If the chickens are fed well, they will lay more eggs than usual.' This week the farmer fed the chickens generously every single day, yet egg production did not increase at all. What is the most reasonable conclusion to draw?",o:["The farmer's original statement must always be false","Other factors may also influence egg production besides feeding","The chickens must have stopped existing","Eggs are apparently not considered food"],a:1},
+
+/* ---- READING (10) ---- */
+{c:"Reading",q:"Maria spent her Saturday morning volunteering at the local animal shelter, where she cleaned cages, walked dogs, and helped new visitors choose pets to adopt. By noon she felt tired but happy. Based on this passage, why did Maria most likely feel happy?",o:["She finished her homework early","She enjoyed helping animals and the people who visited","She won a prize at the shelter","She went shopping afterward"],a:1},
+{c:"Reading",q:"Although the hikers had carefully checked the weather forecast before leaving early that morning, dark storm clouds rolled in unexpectedly, forcing them to turn back before reaching the mountain summit. What is the best description of what happened to the hikers that day?",o:["They reached the summit despite the weather","They were perfectly prepared for everything that happened","Unexpected weather forced them to stop before finishing their hike","They completely ignored the forecast from the start"],a:2},
+{c:"Reading",q:"The school library's new policy allows students to borrow up to ten books at a time, but popular science fiction novels are limited to only two per student because of extremely high demand among readers. According to the passage, why is there a special limit on science fiction novels?",o:["They are too expensive to print","They are very popular among students currently","They are being permanently discontinued","They are reserved only for teachers to read"],a:1},
+{c:"Reading",q:"Despite losing the first two matches of the season badly, the young soccer team practiced harder than ever before and eventually went on to win the regional championship that same year. What lesson does this passage most directly suggest about the team's journey?",o:["Early losses always guarantee future failure for any team","Hard work and persistence can lead to later success","Winning a championship does not require any effort","The team simply gave up completely after losing"],a:1},
+{c:"Reading",q:"The city museum's brand-new exhibit features rare fossils that were carefully collected over forty years by a single dedicated paleontologist who traveled across six different continents searching for evidence of ancient prehistoric life. What does this passage mainly emphasize about the paleontologist's career?",o:["Their dedication and long-term sustained effort","Their personal interest in modern abstract art","Their general lack of travel experience","Their overall disinterest in studying fossils"],a:0},
+{c:"Reading",q:"Even though the original recipe specifically called for fresh basil leaves, the cook substituted dried basil instead because the local grocery store had completely run out, and the finished dish still turned out quite flavorful in the end. What can reasonably be inferred from this passage?",o:["The ingredient substitution completely ruined the dish","Dried basil can never be used in any cooking","A reasonable substitution still produced a genuinely good result","The cook refused to make the dish at all"],a:2},
+{c:"Reading",q:"City officials recently proposed building a new protected bike lane through downtown, arguing it would reduce daily traffic congestion and encourage healthier transportation choices, though several shop owners worried it might significantly reduce available street parking nearby. What concern is specifically mentioned by the shop owners regarding the bike lane?",o:["It would noticeably increase air pollution","It might reduce the amount of available parking","It would cost far too much money to build","It would be unsafe for cyclists to use"],a:1},
+{c:"Reading",q:"The novel's determined main character, an orphan who was raised by her loving grandmother, secretly dreams of becoming a professional astronaut someday despite living in a tiny rural town with absolutely no space program located anywhere nearby. What does this passage suggest about the main character overall?",o:["She has completely given up on her childhood dream","She has ambitious goals despite difficult circumstances around her","She actually dislikes space and science entirely","She wants to stay in her small town forever"],a:1},
+{c:"Reading",q:"A recent group of researchers found that students who consistently slept at least eight full hours per night generally performed noticeably better on memory tests than students who regularly slept fewer than six hours each night. According to this passage, what factor seems most clearly linked to better memory performance?",o:["Studying late into the night before a test","Getting a sufficient and consistent amount of sleep","Eating a large breakfast every single morning","Simply taking a larger number of practice tests"],a:1},
+{c:"Reading",q:"The town's beloved annual harvest festival was nearly canceled this year due to an unexpected lack of funding, but several local businesses generously stepped in with donations at the last minute, allowing the cherished event to continue exactly as originally planned. What ultimately allowed the festival to take place this year?",o:["Direct funding provided by the national government","Generous donations contributed by local businesses nearby","Ticket sales from festival attendees alone","A sudden and convenient change in the weather"],a:1},
+
+/* ---- MATH (8) ---- */
+{c:"Math",q:"If a rectangular garden has a length of twelve centimeters and a width of five centimeters, what is the total area of that rectangle in square centimeters, using the standard formula where area equals length multiplied by width?",o:["17","34","60","70"],a:2},
+{c:"Math",q:"Solve carefully for the value of x in the simple equation 3x + 7 = 22, where x represents an unknown whole number that makes both sides of the equation exactly equal to one another.",o:["3","5","7","15"],a:1},
+{c:"Math",q:"A clothing store offers a generous twenty percent discount on a jacket that was originally priced at exactly fifty dollars before any discount was applied. What is the final price of the jacket after that discount has been correctly applied?",o:["$30","$35","$40","$45"],a:2},
+{c:"Math",q:"What is the final value of the mathematical expression two squared plus three cubed, calculated by first finding each individual power separately and then adding the two resulting numbers together at the end?",o:["13","31","35","29"],a:1},
+{c:"Math",q:"If a car travels along a highway at a constant steady speed of sixty miles per hour without ever stopping, how many total miles will it travel in exactly two and a half hours of continuous driving?",o:["120","130","150","100"],a:2},
+{c:"Math",q:"In a classroom containing thirty students total, eighteen of those students are girls and the remaining students are all boys. What percentage of the entire class is made up of boys, based on these given numbers?",o:["40%","50%","60%","20%"],a:0},
+{c:"Math",q:"What is the very next number that should appear in the arithmetic sequence 5, 11, 17, 23, where every single term increases by the exact same fixed amount compared to the term that came immediately before it?",o:["27","29","31","25"],a:1},
+{c:"Math",q:"A triangle drawn on paper has two angles that measure exactly fifty degrees and sixty degrees respectively. What must the measure of the third remaining angle be, knowing that the three angles of any triangle always add up to exactly 180 degrees?",o:["60 degrees","70 degrees","80 degrees","90 degrees"],a:1},
+
+/* ---- PHYSICS (7) ---- */
+{c:"Physics",q:"According to Newton's first law of motion, an object that is at rest will remain completely at rest unless some outside force acts upon it directly. Which everyday example listed below best illustrates this fundamental physical law in action?",o:["A ball rolling down a steep hill speeds up","A heavy book resting on a table stays still until pushed","A parked car suddenly accelerates by itself","A spinning top gradually slows down due to friction"],a:1},
+{c:"Physics",q:"When a metal spoon is placed inside a hot cup of soup and left there for several minutes, the spoon's handle eventually becomes noticeably warm too, even though it never directly touches the hot soup itself. Which process of heat transfer best explains why the handle warms up?",o:["Radiation from the soup's surface","Conduction of heat through the metal spoon","Convection currents within the air","Evaporation occurring at the surface"],a:1},
+{c:"Physics",q:"If you push a loaded shopping cart with exactly twice as much applied force while the cart's total mass stays completely unchanged, what generally happens to the cart's resulting acceleration according to Newton's second law of motion?",o:["The acceleration stays exactly the same","The acceleration approximately doubles","The acceleration is cut roughly in half","The acceleration becomes exactly zero"],a:1},
+{c:"Physics",q:"Light traveling steadily through air suddenly enters a solid glass block and visibly bends right at the surface boundary where these two different materials meet one another. What is this characteristic bending of light commonly called in basic introductory physics?",o:["Reflection of light","Refraction of light","Diffraction of light","Absorption of light"],a:1},
+{c:"Physics",q:"A small ball is thrown straight upward into the open air with considerable force. At the very highest point of its entire path through the air, what is true about the ball's velocity right before it begins falling back down toward the ground?",o:["It is at its absolute maximum value","It is exactly equal to zero","It is a clearly negative number","It never changes throughout the flight"],a:1},
+{c:"Physics",q:"Sound waves generally require some kind of physical medium, such as air or water, in order to travel effectively from one place to another. Based on this well-known fact, why exactly can astronauts not hear sound directly while floating in the vacuum of outer space?",o:["Sound simply travels too fast in space","There is no physical medium for sound waves to travel through","Outer space is far too cold for sound", "Astronauts' ears stop working properly in space"],a:1},
+{c:"Physics",q:"An object that has a significantly greater mass generally requires considerably more applied force to achieve the exact same acceleration as a much lighter object would need. This particular relationship between mass and required force is best described by which basic physical concept?",o:["Inertia","Friction alone","Gravity alone","Momentum alone"],a:0},
+
+/* ---- CHEMISTRY (7) ---- */
+{c:"Chemistry",q:"Water is made up of exactly two hydrogen atoms bonded tightly to one single oxygen atom, which together give water its well-known chemical formula H2O. Based on this standard formula, what does the small number two actually represent in that formula?",o:["Two separate oxygen atoms","Two separate hydrogen atoms","Two complete water molecules","Two free-floating electrons"],a:1},
+{c:"Chemistry",q:"When ordinary household vinegar and baking soda are carefully mixed together in a bowl, the resulting mixture immediately bubbles vigorously and clearly produces a noticeable gas. What type of important chemical evidence does this rapid bubbling most directly demonstrate is actually occurring inside the bowl?",o:["A simple physical change only", "A genuine chemical reaction is taking place", "The two substances are not actually interacting", "Plain evaporation of water is occurring"],a:1},
+{c:"Chemistry",q:"On the standard periodic table of elements, every individual element is arranged largely based on the specific number of protons found inside each atom's central nucleus. What is this particular defining number commonly and officially called by chemists?",o:["Atomic mass","Atomic number","Isotope number","Molecular weight"],a:1},
+{c:"Chemistry",q:"Ordinary table salt, which chemists call sodium chloride, is formed naturally when sodium atoms and chlorine atoms combine together through a strong chemical bond between them. What general type of chemical bond typically forms between a reactive metal and a nonmetal like this combination?",o:["A covalent bond","An ionic bond","A purely metallic bond","A weak hydrogen bond"],a:1},
+{c:"Chemistry",q:"A particular liquid solution that has a measured pH value of exactly two is best described using which one of the following terms that are commonly used in basic introductory chemistry to classify different substances by acidity?",o:["Strongly basic","Strongly acidic","Perfectly neutral","Only slightly basic"],a:1},
+{c:"Chemistry",q:"When solid ice slowly melts and turns into ordinary liquid water, the individual water molecules themselves do not actually change into any different chemical substance at all during this process. What general type of change is melting therefore classified as within the field of chemistry?",o:["A chemical change","A physical change","A nuclear change","A biological change"],a:1},
+{c:"Chemistry",q:"The three most common states of matter studied in introductory chemistry classes are commonly known as solid, liquid, and gas. Which statement below best describes how particles are arranged and behave inside a typical solid compared to a typical gas?",o:["Particles are far apart and move freely in a solid","Particles are tightly packed together and only vibrate in place in a solid","Particles essentially do not exist at all in solids","Particles move randomly at extremely high speed in solids"],a:1},
+
+/* ---- BIOLOGY (8) ---- */
+{c:"Biology",q:"Green plants use an important biological process called photosynthesis to convert sunlight, water, and carbon dioxide into useful energy-rich glucose along with oxygen as a byproduct. Where inside a typical plant cell does most of this important process primarily take place?",o:["Inside the mitochondria","Inside the chloroplast","Inside the nucleus","Inside the rigid cell wall"],a:1},
+{c:"Biology",q:"The human heart contains exactly four separate chambers that work closely together to continuously pump blood efficiently throughout the entire body. What is the main overall function of the larger circulatory system that this hardworking heart belongs to?",o:["Digesting food for energy","Transporting blood, oxygen, and nutrients throughout the whole body","Filtering air specifically for breathing","Producing hormones only, with no other function"],a:1},
+{c:"Biology",q:"DNA carries detailed genetic information that gets passed down naturally from parents to their offspring during the process of biological reproduction. Which specific structure found inside a typical animal cell is primarily responsible for safely storing this important genetic information?",o:["The ribosome","The nucleus","The surrounding cytoplasm","The outer cell membrane"],a:1},
+{c:"Biology",q:"During the important biological process called cellular respiration, living cells break down glucose and oxygen together in order to release usable energy, while also producing carbon dioxide and water as natural byproducts. Which cell organelle is most closely associated with carrying out this particular process?",o:["The chloroplast","The mitochondria","The cell nucleus","The storage vacuole"],a:1},
+{c:"Biology",q:"Within a typical natural ecosystem, producers such as green plants are able to make their own food directly, while consumers must eat other living organisms instead in order to survive and grow. Which of the following organisms listed below would best be classified as a consumer?",o:["A simple grass plant", "A deer that is actively eating grass", "A single algae cell", "A tall standing tree"],a:1},
+{c:"Biology",q:"Humans and many other animals possess exactly two lungs that are absolutely essential for breathing properly and exchanging important gases with the surrounding environment continuously. What gas does the human body primarily take in during normal inhalation, and what gas does it mainly release afterward?",o:["Takes in carbon dioxide and releases oxygen","Takes in oxygen and releases carbon dioxide","Takes in nitrogen and releases hydrogen gas","Takes in oxygen and releases nitrogen gas"],a:1},
+{c:"Biology",q:"The famous scientist Charles Darwin proposed an influential theory explaining how different species gradually change over very long periods of time, through a careful process where better-suited individuals tend to survive and reproduce more successfully than others. What is this well-known scientific theory commonly called today?",o:["The basic cell theory","The theory of natural selection","The general germ theory of disease","Einstein's theory of relativity"],a:1},
+{c:"Biology",q:"A simple food chain clearly shows how energy moves steadily from one living organism to another, usually beginning with a producer such as a green plant at the very start. Which organism listed below would most likely be found at the very beginning of a typical food chain?",o:["A large hunting lion", "A simple grass plant", "A soaring hawk", "A slithering snake"],a:1},
+
+/* ---- ELECTRICITY (6) ---- */
+{c:"Electricity",q:"An electric circuit generally allows electricity to flow continuously only when it forms a complete, unbroken loop running from the power source all the way back to itself again. What typically happens to the steady flow of electricity if this circuit is suddenly broken at any single point?",o:["It begins to flow noticeably faster","It stops flowing through the circuit entirely","It simply changes direction within the wire","Absolutely nothing about the flow changes"],a:1},
+{c:"Electricity",q:"A standard battery provides the necessary energy needed to push electric charge steadily through a connected circuit, somewhat similar to how a mechanical pump pushes water continuously through a system of pipes. What is this particular electrical 'push' commonly and officially called by scientists?",o:["Electrical resistance","Voltage","Electric current","Electrical wattage"],a:1},
+{c:"Electricity",q:"According to the well-known scientific principle called Ohm's Law, if the voltage applied across a circuit increases while the circuit's overall resistance stays exactly the same as before, what generally happens to the electric current flowing through that same circuit?",o:["The current noticeably decreases","The current noticeably increases","The current stays exactly the same","The current immediately becomes zero"],a:1},
+{c:"Electricity",q:"A simple electrical circuit can typically be wired together using two basic types of common arrangements, generally called series circuits and parallel circuits. In a standard series circuit, if just one single light bulb happens to burn out, what most commonly happens to all the remaining bulbs connected within that same loop?",o:["They all immediately turn off as well","They unexpectedly become noticeably brighter","Absolutely nothing happens to the other bulbs","They mysteriously turn a completely different color"],a:0},
+{c:"Electricity",q:"Certain conductive materials like copper and various other metals allow electricity to pass through them quite easily, while other common materials like rubber and plastic generally do not allow this at all. What specific term describes materials, such as rubber, that effectively block the flow of electric current?",o:["Conductors","Insulators","Semiconductors","Superconductors"],a:1},
+{c:"Electricity",q:"When a steady electric current flows continuously through a simple wire, it can actually create a measurable magnetic field surrounding that wire, which is an important discovery related to how modern electric motors generally work. What is the general scientific name commonly given to this important connection between electricity and magnetism?",o:["Electromagnetism","Thermodynamics","Radioactivity","Photosynthesis"],a:0},
+
+/* ---- ASTRONOMY (6) ---- */
+{c:"Astronomy",q:"Planet Earth completes one full and complete rotation on its central axis approximately every twenty-four hours, and this regular rotation is directly responsible for the predictable daily cycle that people experience all around the world. What does this particular rotation primarily cause to happen on Earth?",o:["The gradually changing seasons throughout the year","The regular cycle of day and night","Ocean tides occurring along coastlines only","Earthquakes happening beneath the ground"],a:1},
+{c:"Astronomy",q:"While Earth steadily rotates on its axis every single day, it also simultaneously travels along a much longer curved path around the Sun, completing one entire orbit approximately every three hundred sixty-five days. What do astronomers commonly call this much longer journey that Earth takes around the Sun?",o:["A single day", "A single month", "A single year", "A full decade"],a:2},
+{c:"Astronomy",q:"The Moon does not actually produce any light of its own at all; instead, it simply reflects sunlight coming from elsewhere, which is exactly why we are able to see it glowing brightly in the night sky each evening. Based on this established fact, what is the true original source of the Moon's apparent light?",o:["The Moon generates its own light internally","Reflected sunlight originally coming from the Sun","Light coming from very distant stars only","Light reflected upward from Earth's atmosphere"],a:1},
+{c:"Astronomy",q:"Our entire solar system contains exactly eight officially recognized planets that all continuously orbit steadily around one single central star located at the system's center. Which celestial object listed below serves as that central star around which all eight planets continuously revolve?",o:["Planet Earth itself","Earth's natural Moon","The Sun","The planet Jupiter"],a:2},
+{c:"Astronomy",q:"The planet Mars is frequently nicknamed the 'Red Planet' largely because of the distinctly reddish color clearly visible on its rocky surface when viewed carefully from Earth or through a powerful telescope. What specific substance found on Mars's surface is mainly responsible for giving the planet this distinctive reddish appearance?",o:["Iron oxide, which is commonly known as rust", "Large amounts of liquid water", "Widespread green plant life", "Frozen carbon dioxide only"],a:0},
+{c:"Astronomy",q:"A constellation is generally defined as a recognizable group of stars that, from Earth's particular point of view, appears to form a distinct and memorable pattern or shape against the night sky. What is one well-known example of such a constellation that is frequently used for basic navigation purposes?",o:["The entire Milky Way galaxy", "The Big Dipper", "The asteroid belt", "The solar wind"],a:1},
+
+/* ---- GEOGRAPHY (7) ---- */
+{c:"Geography",q:"Planet Earth is generally divided into seven large landmasses commonly referred to as continents, with each one containing many different individual countries, distinct climates, and diverse cultures within it. Which of the following choices listed below is one of these seven officially recognized continents?",o:["Antarctica","The Sahara","The Amazon","The Pacific"],a:0},
+{c:"Geography",q:"Mountain ranges, vast deserts, and winding rivers are all common examples of physical geographic features that geographers carefully study in order to understand the natural landscape of a particular region. Which of the following choices best describes the Sahara, located mostly across northern Africa?",o:["A large mountain range","A vast desert region","A wide ocean","A small isolated island"],a:1},
+{c:"Geography",q:"A country's official capital city is typically the specific location where its central government is permanently based, even though it is not always necessarily the largest or most heavily populated city found within that country overall. Which one of these cities officially serves as the capital of France?",o:["Paris","Lyon","Marseille","Nice"],a:0},
+{c:"Geography",q:"Rivers frequently serve as important natural sources of fresh water and convenient transportation routes for the surrounding regions they flow through, which historically shaped exactly where many early human civilizations chose to permanently settle long ago. Which famous river flows directly through Egypt and historically supported ancient Egyptian civilization?",o:["The Amazon River", "The Nile River", "The Mississippi River", "The Danube River"],a:1},
+{c:"Geography",q:"Different climate zones found around the world vary largely based on their distance from the equator, with regions located near the equator generally experiencing consistently warmer temperatures throughout the entire year. What specific term describes this type of warm, consistent climate commonly found near the equator?",o:["A tropical climate","An arctic climate","A temperate climate","A polar climate"],a:0},
+{c:"Geography",q:"The vast Pacific Ocean is widely recognized as the largest and deepest of all the world's major oceans, covering an enormous total area stretching between the continents of Asia, Australia, and the Americas. Which one of these oceans is officially the largest by total surface area worldwide?",o:["The Atlantic Ocean","The Pacific Ocean","The Indian Ocean","The Arctic Ocean"],a:1},
+{c:"Geography",q:"Different time zones exist around the world primarily because the Earth continuously rotates, meaning different regions face directly toward the Sun at noticeably different times throughout each day. Why do countries located on opposite sides of the world often experience daytime and nighttime occurring at the exact same moment?",o:["Because the Earth's rotation exposes different areas to sunlight at different times","Because the Sun itself physically moves around the Earth","Because of shifting ocean currents worldwide","Because of changing magnetic fields underground"],a:0},
+
+/* ---- MEDICINE / HEALTH (7) ---- */
+{c:"Medicine",q:"Vaccines generally work by carefully introducing a small, weakened, or completely inactive part of a germ directly into the body, which trains the immune system to recognize and fight that specific germ more effectively in the future. What is the main overall purpose of receiving a vaccine?",o:["To cure an existing illness immediately upon injection","To help the body build immunity and prevent future infection","To replace a person's normal need for sleep","To significantly increase a person's overall appetite"],a:1},
+{c:"Medicine",q:"Regularly washing hands thoroughly with soap and clean water is widely considered one of the simplest and most effective ways to prevent the spread of harmful germs and noticeably reduce the overall risk of becoming sick. Why exactly is handwashing considered so effective at preventing illness in the first place?",o:["It physically removes germs and bacteria from the hands before they can spread", "It directly strengthens a person's muscles", "It noticeably improves a person's eyesight", "It significantly increases overall body temperature"],a:0},
+{c:"Medicine",q:"A properly balanced daily diet that includes adequate proteins, carbohydrates, healthy fats, vitamins, and essential minerals is generally recommended by most health professionals to support proper growth and normal bodily function. Which particular nutrient is primarily responsible for helping the body build and repair muscle tissue?",o:["Protein","Refined sugar","Plain water","Dietary fiber alone"],a:0},
+{c:"Medicine",q:"When a person develops a fever, their overall body temperature rises noticeably above the normal healthy range, which is often considered a clear sign that the immune system is actively working hard to fight off some kind of infection. What does a fever generally indicate is happening inside the body?",o:["The entire body is shutting down completely","The immune system is actively responding to fight an infection","The person is simply feeling cold for no reason","Nothing significant is actually happening internally"],a:1},
+{c:"Medicine",q:"Most doctors generally recommend that people get at least seven to nine full hours of quality sleep every single night, since adequate sleep plays a genuinely important role in memory formation, healthy growth, and overall physical recovery. What is one major scientifically documented benefit of consistently getting enough sleep each night?",o:["It has essentially no real effect on the human body","It meaningfully supports memory, growth, and physical recovery","It only affects a person's mood and nothing else at all","It permanently prevents every possible future illness entirely"],a:1},
+{c:"Medicine",q:"Antibiotics are specific medications carefully designed to treat infections that are caused directly by harmful bacteria, but they are generally not effective at all against illnesses caused instead by viruses, such as the common cold. Based on this important fact, why might a doctor typically avoid prescribing antibiotics for a viral infection?",o:["Because antibiotics only work effectively against bacterial infections, not viral ones", "Because antibiotics are simply too expensive to prescribe", "Because viruses technically do not cause any illness at all", "Because antibiotics instantly cure all viral infections regardless"],a:0},
+{c:"Medicine",q:"Regular physical exercise, such as brisk walking, steady running, or playing organized sports, generally helps strengthen the heart muscle, build healthy muscle mass, and meaningfully improve a person's overall physical and mental health over time. What is one well-documented benefit of regular exercise specifically mentioned in this passage?",o:["It gradually weakens the heart muscle over time", "It strengthens the heart and improves overall health", "It has essentially no real impact on mental health at all", "It is only genuinely useful for trained professional athletes"],a:1},
+
+/* ---- ECONOMICS (7) ---- */
+{c:"Economics",q:"Within a typical market economy, the overall price of a particular good often rises noticeably when overall demand for that good increases significantly while the available supply of it stays exactly the same as before. What basic foundational economic principle does this common situation best illustrate?",o:["The basic law of gravity","The fundamental law of supply and demand","The general law of inertia","The classic law of motion"],a:1},
+{c:"Economics",q:"A personal budget is essentially a written financial plan that helps individuals or entire families carefully track exactly how much money they regularly earn and how much they typically spend on various different needs and wants over time. What is the main overall purpose of carefully creating a personal budget?",o:["To spend money freely without any real planning at all", "To track income carefully and manage spending wisely", "To deliberately avoid saving any money whatsoever", "To completely eliminate the basic need for a steady job"],a:1},
+{c:"Economics",q:"When a person deposits a sum of money into a standard savings account at a bank, that bank often pays them back a small additional percentage of extra money over time, which is generally known as interest. What is the general overall purpose of this interest that banks typically pay savers?",o:["To actively discourage people from saving any money at all", "To reward people for keeping their money safely in the bank over time", "To deliberately increase a person's overall taxes", "To gradually reduce the underlying value of money itself"],a:1},
+{c:"Economics",q:"Scarcity refers to the basic and unavoidable economic problem that important resources, such as money, available time, and natural materials, are always inherently limited, while human wants and needs in general often seem virtually unlimited. Why exactly does this scarcity force both individuals and entire societies to constantly make difficult choices?",o:["Because all resources are actually unlimited, so choices are never truly necessary", "Because limited available resources mean people simply cannot have absolutely everything they want", "Because money is generally understood to have no real value at all", "Because the basic concept of cost does not genuinely exist"],a:1},
+{c:"Economics",q:"A country that consistently exports more goods overseas than it actually imports from other nations is generally said to have what economists call a trade surplus, while a country that imports considerably more than it exports instead has a trade deficit. What does the specific term 'trade deficit' actually describe in this context?",o:["Exporting noticeably more goods than are imported", "Importing noticeably more goods than are actually exported", "Having essentially no trade relationship with other countries at all", "Producing goods exclusively for local domestic use only"],a:1},
+{c:"Economics",q:"Inflation generally refers to a sustained overall increase in average prices over an extended period of time, which essentially means that the very same fixed amount of money can purchase noticeably fewer goods and services than it previously could before. What is one likely practical effect of persistently high inflation on everyday consumers?",o:["Their available money suddenly buys noticeably more goods than it did before", "Their available money ends up buying noticeably fewer goods than it did before", "Overall prices generally stay exactly the same throughout the entire period", "Inflation by definition has absolutely no effect on prices at all"],a:1},
+{c:"Economics",q:"Many people ultimately choose their future careers partly based on potential expected income, but professional economists note that overall wages are also strongly influenced by additional factors such as required specialized skills, formal education level, and exactly how many other people are qualified for that particular available job. Which specific factor is directly mentioned here as influencing typical wages?",o:["The specific color used on a person's job application form", "Required specialized skills and a person's formal education level", "The current local weather conditions outside", "The overall size of a company's official logo design"],a:1},
+
+/* ---- HISTORY (8) ---- */
+{c:"History",q:"The American Revolution was a major historical conflict that took place during the late seventeen hundreds, during which the original thirteen American colonies actively sought complete independence from British colonial rule. What was the main overall goal pursued by the colonists throughout this entire revolutionary conflict?",o:["To remain a loyal British colony permanently forever", "To gain full and lasting independence from Britain", "To formally join the French colonial empire instead", "To establish an entirely new royal monarchy"],a:1},
+{c:"History",q:"Ancient Egyptian civilization developed and flourished steadily along the banks of the Nile River, and it is especially well known today for constructing massive stone pyramids, many of which served as elaborate tombs for powerful rulers historically known as pharaohs. What was the primary intended purpose of these famous ancient pyramids?",o:["To serve as bustling public marketplaces", "To serve as elaborate tombs specifically built for pharaohs", "To serve only as basic grain storage buildings", "To house ordinary common citizens of Egypt"],a:1},
+{c:"History",q:"World War Two was an extremely significant global conflict that took place primarily between the years nineteen thirty-nine and nineteen forty-five, involving numerous countries that were divided into clearly opposing military alliances. Roughly during which historical decade or decades did this major global conflict mainly occur?",o:["Primarily during the 1920s", "Primarily during the 1930s and 1940s", "Primarily during the 1950s", "Primarily during the 1960s"],a:1},
+{c:"History",q:"The invention of the mechanical printing press by Johannes Gutenberg during the fifteenth century made it significantly easier and considerably faster to produce written books compared to the slower traditional method of copying every page laboriously by hand. What was one major historical impact of this important printing invention on broader society?",o:["Books generally became far more expensive and much rarer overall", "Important information and books became far more widely available to many more people", "People largely stopped reading books entirely after this invention", "Traditional handwriting unexpectedly became more popular than ever before"],a:1},
+{c:"History",q:"Ancient Rome originally grew gradually from a fairly small city-state into an enormously vast empire that, at the very height of its considerable power, controlled large portions of Europe, North Africa, and parts of the Middle East. What general term is commonly used by historians to describe Rome's vast political and territorial system at its absolute peak?",o:["A small isolated village", "A vast and powerful empire", "A single small island nation", "A purely nomadic wandering tribe"],a:1},
+{c:"History",q:"The Industrial Revolution, which generally began during the late eighteenth century, marked an extremely significant historical shift away from making everyday goods entirely by hand toward instead producing them efficiently using powered machines inside large factories. What was one major overall change historically brought about by this important industrial revolution?",o:["A clear shift from traditional handmade goods to efficient machine-made factory production", "A complete and total end to all forms of farming everywhere", "A widespread historical return to simple hunting and gathering practices", "The complete and total disappearance of all major cities"],a:0},
+{c:"History",q:"The legendary ancient Silk Road was actually a vast interconnected network of overland trade routes that historically connected distant China all the way to the Mediterranean region, allowing valuable goods, new ideas, and rich culture to be steadily exchanged across very long distances over many centuries. What was one major historical purpose served by this famous ancient Silk Road?",o:["Primarily large-scale military invasion of distant lands", "Important trade and meaningful cultural exchange between very distant regions", "The physical construction of large stone pyramids", "The careful mapping of the deep ocean floor"],a:1},
+{c:"History",q:"Many different ancient civilizations, including notable ones found throughout ancient Mesopotamia, gradually developed early systematic forms of writing partly in order to help accurately keep detailed records of important trade, established laws, and other significant historical events occurring around them. Why was the early development of writing considered historically so significant for these ancient societies overall?",o:["It allowed for accurate record keeping and clear communication of important information", "It generally had no real practical use for these ancient societies", "It existed purely for casual entertainment purposes only", "It completely replaced the underlying need for any formal laws"],a:0},
+
+/* ---- SOCIOLOGY (9) ---- */
+{c:"Sociology",q:"A society's overall culture generally includes widely shared beliefs, established customs, long-standing traditions, and core values that are typically passed down faithfully from one generation to the next within a particular community over time. Which one of the following choices would best be considered a clear part of a society's broader culture?",o:["The current weather conditions in a particular region", "Shared traditions, established customs, and core community values", "The precise physical location of distant mountains", "The basic chemical composition of nearby soil"],a:1},
+{c:"Sociology",q:"Peer pressure generally refers to the noticeable influence that people of a roughly similar age or shared social group can have on an individual person's behavior, personal choices, and overall attitudes over time. Which scenario described below best illustrates a clear real-world example of peer pressure in action?",o:["A student quietly studying alone at home by themselves", "A teenager trying out a brand new hobby specifically because close friends encouraged them to join", "A person calmly reading a book in complete silence", "A student simply completing homework that was assigned by a teacher"],a:1},
+{c:"Sociology",q:"A stereotype is generally defined as an oversimplified and often genuinely inaccurate belief held about a particular group of people, which is frequently based on quite limited or noticeably biased information rather than real facts about specific individuals within that group. Why exactly can stereotypes be considered fairly problematic within a broader society?",o:["They are essentially always completely accurate in every situation", "They can lead directly to unfair assumptions being made about individuals based solely on group membership", "They generally have no real effect at all on how people are actually treated", "They technically only apply to animals rather than to human beings"],a:1},
+{c:"Sociology",q:"A family unit is widely considered to be one of the most important basic social institutions, largely because it plays a genuinely major role in teaching young children core values, basic language skills, and fundamental social skills from a very early age onward. What is one clearly key role played by the family as a fundamental social institution?",o:["Teaching young children core values and essential basic social skills", "Directly setting official national laws for an entire country", "Physically building roads and bridges for public infrastructure", "Actively managing large-scale international global trade"],a:0},
+{c:"Sociology",q:"Social norms are generally understood to be unwritten informal rules that broadly guide how members of a given society are typically expected to behave appropriately in various everyday social situations, such as patiently waiting in line or politely greeting other people. Which one of the following choices best illustrates a typical everyday social norm?",o:["The precise boiling point temperature of plain water", "Politely saying 'please' and 'thank you' during ordinary conversation", "The exact physical distance between the Earth and the Moon", "The standard chemical formula used for ordinary table salt"],a:1},
+{c:"Sociology",q:"Urbanization generally refers to the broad ongoing process in which an increasingly larger percentage of a region's overall population gradually moves away from rural farming areas in order to live and work instead in larger, more developed cities. What is one fairly common reason people often choose to move into cities as part of this broader urbanization process?",o:["To actively find significantly more available job opportunities nearby", "To deliberately avoid every single form of modern technology", "To intentionally live much further away from other people in general", "To completely stop using money of any kind entirely"],a:0},
+{c:"Sociology",q:"Modern social media platforms have substantially changed the everyday way many people communicate with each other, share important information, and stay closely connected with friends and family members across very long physical distances. What is one particularly notable overall effect of social media specifically mentioned within this brief description?",o:["It has essentially eliminated every single form of human communication entirely", "It allows people to stay closely connected with others across very long distances", "It actively prevents people from sharing any information whatsoever", "It generally has no real impact at all on how people communicate"],a:1},
+{c:"Sociology",q:"A close-knit local community often comes together strongly to support its individual members who are facing genuine hardship, such as by organizing helpful fundraisers or actively volunteering together after a serious natural disaster strikes a particular neighborhood. What does this particular kind of supportive behavior generally demonstrate about social relationships within that community overall?",o:["Communities generally rarely support one another during difficult times", "People can clearly show meaningful cooperation and support during genuinely difficult times", "Natural disasters always permanently weaken communities without exception", "Volunteering during a crisis generally has no real practical impact at all"],a:1},
+{c:"Sociology",q:"Cultural diversity generally refers to the wide variety of distinctly different cultures, longstanding traditions, spoken languages, and unique perspectives that can naturally exist together within a single broader society or local community at the same time. Why exactly might cultural diversity be considered genuinely valuable within a community according to many professional sociologists?",o:["It essentially eliminates the basic underlying need for any communication at all", "It can meaningfully bring a wide range of fresh ideas, diverse perspectives, and rich traditions", "It generally causes every existing tradition to eventually disappear completely", "It fundamentally prevents any meaningful form of cooperation from occurring"],a:1}
+];
+
+const CATEGORY_LIST = ["Logic","Reading","Math","Physics","Chemistry","Biology","Electricity","Astronomy","Geography","Medicine","Economics","History","Sociology"];
+
+/* ======================================================================
+   STATE
+====================================================================== */
+let state = {
+  qIndex:0,
+  answers:new Array(QUESTIONS.length).fill(null),
+  correct:0,
+  ttsEnabled:false,
+  name:"",
+  date:""
+};
+
+/* ======================================================================
+   SPEECH SYNTHESIS
+====================================================================== */
+const synth = window.speechSynthesis;
+let availableVoices = [];
+let selectedVoice = null;
+
+function loadVoices(){
+  availableVoices = synth.getVoices();
+  const select = document.getElementById('voiceSelect');
+  select.innerHTML = '';
+  let englishVoices = availableVoices.filter(v=>v.lang && v.lang.toLowerCase().startsWith('en'));
+  if(englishVoices.length === 0) englishVoices = availableVoices;
+  englishVoices.forEach((v,i)=>{
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = v.name + ' (' + v.lang + ')';
+    select.appendChild(opt);
+  });
+  // prefer a US voice by default
+  let usIndex = englishVoices.findIndex(v=>v.lang === 'en-US');
+  if(usIndex < 0) usIndex = 0;
+  select.value = usIndex;
+  selectedVoice = englishVoices[usIndex] || null;
+  select._voices = englishVoices;
+  select.onchange = ()=>{ selectedVoice = select._voices[select.value]; };
+}
+if (synth) {
+  loadVoices();
+  synth.onvoiceschanged = loadVoices;
+}
+
+function speak(text, onEndCallback){
+  if(!synth) return;
+  synth.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  if(selectedVoice) utter.voice = selectedVoice;
+  utter.lang = 'en-US';
+  utter.rate = 0.98;
+  utter.pitch = 1.0;
+  if(onEndCallback) utter.onend = onEndCallback;
+  synth.speak(utter);
+}
+function pauseSpeech(){ if(synth && synth.speaking) synth.pause(); }
+function resumeSpeech(){ if(synth && synth.paused) synth.resume(); }
+function stopSpeech(){ if(synth) synth.cancel(); }
+
+function setTtsButtonsActive(prefix, active){
+  document.getElementById(prefix+'PlayBtn').classList.toggle('on', active);
+}
+
+/* Home TTS controls */
+document.getElementById('homePlayBtn').onclick = ()=>{
+  state.ttsEnabled = true;
+  setTtsButtonsActive('home', true);
+  const dict = I18N['en']; // homepage narration always reads the English test-relevant intro for clarity
+  const introText = "Welcome to aeExam, the Scholastic Cognitive Aptitude Test. " + dict.aboutP1 + " " + dict.aboutP2 + " When you are ready, enter your name and date, then press Begin aeExam Test.";
+  speak(introText);
+};
+document.getElementById('homePauseBtn').onclick = ()=>{
+  if(synth.speaking && !synth.paused) pauseSpeech(); else resumeSpeech();
+};
+document.getElementById('homeStopBtn').onclick = ()=>{
+  stopSpeech();
+  state.ttsEnabled = false;
+  setTtsButtonsActive('home', false);
+};
+
+/* Test TTS controls */
+document.getElementById('testPlayBtn').onclick = ()=>{
+  state.ttsEnabled = true;
+  setTtsButtonsActive('test', true);
+  speakCurrentQuestion();
+};
+document.getElementById('testPauseBtn').onclick = ()=>{
+  if(synth.speaking && !synth.paused) pauseSpeech(); else resumeSpeech();
+};
+document.getElementById('testStopBtn').onclick = ()=>{
+  stopSpeech();
+  state.ttsEnabled = false;
+  setTtsButtonsActive('test', false);
+};
+
+/* ======================================================================
+   PARTICLE CANVAS (gold sparkle burst behind trophy)
+====================================================================== */
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = Math.max(window.innerHeight, document.getElementById('screen-home').offsetHeight || 700);
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function spawnParticle(){
+  const homeEl = document.getElementById('screen-home');
+  if(!homeEl.classList.contains('active')) return;
+  const heroEl = document.querySelector('.trophy-stage');
+  if(!heroEl) return;
+  const rect = heroEl.getBoundingClientRect();
+  const cx = rect.left + rect.width/2 + window.scrollX;
+  const cy = rect.top + rect.height/2 + window.scrollY;
+  const angle = Math.random()*Math.PI*2;
+  const speed = 0.6 + Math.random()*2.2;
+  particles.push({
+    x:cx, y:cy,
+    vx:Math.cos(angle)*speed,
+    vy:Math.sin(angle)*speed - 0.6,
+    life:1,
+    size:1 + Math.random()*2.6,
+    hue: 42 + Math.random()*18
+  });
+  if(particles.length > 220) particles.shift();
+}
+
+function animateParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=particles.length-1;i>=0;i--){
+    const p = particles[i];
+    p.x += p.vx; p.y += p.vy; p.vy += 0.01; p.life -= 0.012;
+    if(p.life <= 0){ particles.splice(i,1); continue; }
+    ctx.globalAlpha = Math.max(p.life,0);
+    ctx.fillStyle = 'hsl('+p.hue+', 80%, '+ (38+p.life*12) +'%)';
+    ctx.beginPath();
+    ctx.arc(p.x - window.scrollX, p.y - window.scrollY, p.size, 0, Math.PI*2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateParticles);
+}
+setInterval(spawnParticle, 60);
+animateParticles();
+
+/* ======================================================================
+   NAVIGATION
+====================================================================== */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ======================================================================
+   START TEST
+====================================================================== */
+document.getElementById('startTestBtn').onclick = ()=>{
+  const nameInput = document.getElementById('candidateName').value.trim();
+  const dateInput = document.getElementById('candidateDate').value;
+  state.name = nameInput || 'Anonymous Candidate';
+  const today = new Date();
+  state.date = dateInput || (today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0'));
+  state.qIndex = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  state.correct = 0;
+  showScreen('screen-test');
+  renderQuestion();
+};
+
+document.getElementById('quitBtn').onclick = ()=>{
+  stopSpeech();
+  showScreen('screen-home');
+};
+
+/* ======================================================================
+   RENDER QUESTION
+====================================================================== */
+function renderQuestion(){
+  const idx = state.qIndex;
+  const q = QUESTIONS[idx];
+  document.getElementById('progressLabel').textContent = 'Question ' + (idx+1) + ' of ' + QUESTIONS.length;
+  document.getElementById('progressFill').style.width = (((idx)/QUESTIONS.length)*100) + '%';
+  document.getElementById('liveScore').textContent = 'Score: ' + state.correct;
+  document.getElementById('qCat').textContent = q.c;
+  document.getElementById('qText').textContent = q.q;
+
+  const optsWrap = document.getElementById('qOptions');
+  optsWrap.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.o.forEach((optText,i)=>{
+    const div = document.createElement('div');
+    div.className = 'opt';
+    div.innerHTML = '<span class="opt-letter">'+letters[i]+'</span><span>'+optText+'</span>';
+    div.onclick = ()=> selectOption(i);
+    optsWrap.appendChild(div);
+  });
+
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('nextBtn').textContent = (idx === QUESTIONS.length-1) ? 'Finish Test →' : 'Next Question →';
+
+  // restore previous answer styling if revisiting (not typical, but safe)
+  if(state.answers[idx] !== null){
+    highlightAnswer(state.answers[idx]);
+    document.getElementById('nextBtn').disabled = false;
+  }
+
+  if(state.ttsEnabled){
+    speakCurrentQuestion();
+  }
+}
+
+function speakCurrentQuestion(){
+  const q = QUESTIONS[state.qIndex];
+  const letters = ['A','B','C','D'];
+  let text = q.q + '. ';
+  q.o.forEach((o,i)=>{ text += letters[i] + '. ' + o + '. '; });
+  setTtsButtonsActive('test', true);
+  speak(text);
+}
+
+function selectOption(i){
+  if(state.answers[state.qIndex] !== null) return; // already answered
+  state.answers[state.qIndex] = i;
+  const q = QUESTIONS[state.qIndex];
+  if(i === q.a) state.correct++;
+  highlightAnswer(i);
+  document.getElementById('liveScore').textContent = 'Score: ' + state.correct;
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function highlightAnswer(selectedIdx){
+  const q = QUESTIONS[state.qIndex];
+  const opts = document.querySelectorAll('#qOptions .opt');
+  opts.forEach((el,i)=>{
+    if(i===selectedIdx) el.classList.add('selected');
+    if(i === q.a) el.classList.add('correct');
+    else if(i === selectedIdx && i !== q.a) el.classList.add('incorrect');
+  });
+}
+
+document.getElementById('nextBtn').onclick = ()=>{
+  if(state.qIndex < QUESTIONS.length - 1){
+    state.qIndex++;
+    renderQuestion();
+  } else {
+    finishTest();
+  }
+};
+
+/* ======================================================================
+   FINISH TEST → RESULTS
+====================================================================== */
+function finishTest(){
+  stopSpeech();
+  document.getElementById('progressFill').style.width = '100%';
+
+  const pct = Math.round((state.correct / QUESTIONS.length) * 100);
+  document.getElementById('resultsCandidateLine').textContent = state.name + ' · ' + state.date;
+  document.getElementById('bigScore').textContent = pct + '%';
+  document.getElementById('scoreFraction').textContent = state.correct + ' of ' + QUESTIONS.length + ' correct';
+
+  // category breakdown
+  const catStats = {};
+  CATEGORY_LIST.forEach(c=> catStats[c] = {correct:0,total:0});
+  QUESTIONS.forEach((q,i)=>{
+    catStats[q.c].total++;
+    if(state.answers[i] === q.a) catStats[q.c].correct++;
+  });
+  const breakdownEl = document.getElementById('catBreakdown');
+  breakdownEl.innerHTML = '';
+  CATEGORY_LIST.forEach(c=>{
+    const s = catStats[c];
+    const cpct = s.total ? Math.round((s.correct/s.total)*100) : 0;
+    const row = document.createElement('div');
+    row.className = 'cat-row';
+    row.innerHTML = '<div class="cat-name">'+c+'</div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:'+cpct+'%"></div></div><div class="cat-pct">'+cpct+'%</div>';
+    breakdownEl.appendChild(row);
+  });
+
+  // encouraging narrative
+  let tier, msg;
+  if(pct >= 90){ tier = "Exceptional Mastery"; msg = "An outstanding result! "+state.name+" demonstrates exceptional reasoning ability and a remarkably broad academic foundation across nearly every discipline tested. This is the kind of performance that reflects genuine intellectual curiosity and consistent effort — keep nurturing it with challenging reading and hands-on exploration of favorite subjects."; }
+  else if(pct >= 75){ tier = "Strong Achiever"; msg = "A genuinely strong performance! "+state.name+" shows solid command of reasoning and content knowledge across most subject areas, with clear strengths to build on. A little extra focus on the lower-scoring categories below could turn this into an exceptional result next time."; }
+  else if(pct >= 55){ tier = "Promising Foundation"; msg = state.name+" has built a promising foundation, getting more than half of these challenging cross-disciplinary questions correct. Every category below is an opportunity — focused review of the weaker areas, paired with regular reading, should produce noticeable gains on a retake."; }
+  else { tier = "Just Getting Started"; msg = "Every expert was once a beginner, and this test covers an unusually wide range of advanced topics. "+state.name+" has taken a great first step simply by completing all 100 questions. Reviewing the category breakdown below will show exactly where to focus next — steady, encouraging practice is the path forward."; }
+
+  document.getElementById('encourageBox').innerHTML =
+    '<strong style="color:var(--gold-deep);font-family:var(--font-display);letter-spacing:1px;">Performance Tier: '+tier+'</strong><br><br>' + msg;
+
+  // notify parent window if embedded
+  try{
+    window.parent.postMessage({
+      type:'aeexam:complete',
+      payload:{
+        name:state.name, date:state.date,
+        scorePercent:pct, totalCorrect:state.correct, totalQuestions:QUESTIONS.length,
+        categoryScores:catStats
+      }
+    }, '*');
+  }catch(e){}
+
+  showScreen('screen-results');
+}
+
+document.getElementById('retakeBtn').onclick = ()=> document.getElementById('startTestBtn').click() || showScreen('screen-home');
+document.getElementById('homeFromResultsBtn').onclick = ()=> showScreen('screen-home');
+document.getElementById('retakeFromCertBtn').onclick = ()=> showScreen('screen-home');
+document.getElementById('homeFromCertBtn').onclick = ()=> showScreen('screen-home');
+
+/* ======================================================================
+   CERTIFICATE
+====================================================================== */
+document.getElementById('viewCertBtn').onclick = ()=>{
+  drawCertificate();
+  showScreen('screen-cert');
+};
+
+function drawCertificate(){
+  const cv = document.getElementById('certCanvas');
+  const c = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const pct = Math.round((state.correct/QUESTIONS.length)*100);
+
+  // background
+  const bgGrad = c.createLinearGradient(0,0,W,H);
+  bgGrad.addColorStop(0,'#0d1326');
+  bgGrad.addColorStop(1,'#06080f');
+  c.fillStyle = bgGrad; c.fillRect(0,0,W,H);
+
+  // outer gold border
+  c.strokeStyle = '#d4af37'; c.lineWidth = 10;
+  c.strokeRect(28,28,W-56,H-56);
+  c.strokeStyle = '#f7e08a'; c.lineWidth = 2;
+  c.strokeRect(44,44,W-88,H-88);
+
+  // corner flourishes
+  c.fillStyle = '#d4af37';
+  [[60,60],[W-60,60],[60,H-60],[W-60,H-60]].forEach(([x,y])=>{
+    c.beginPath(); c.arc(x,y,6,0,Math.PI*2); c.fill();
+  });
+
+  // trophy emblem
+  c.save();
+  c.translate(W/2, 140);
+  const cupGrad = c.createLinearGradient(-60,-60,60,60);
+  cupGrad.addColorStop(0,'#fff6d8'); cupGrad.addColorStop(0.5,'#f7e08a'); cupGrad.addColorStop(1,'#9c7a1e');
+  c.fillStyle = cupGrad;
+  c.beginPath();
+  c.moveTo(-45,-30);
+  c.quadraticCurveTo(-45,30,0,40);
+  c.quadraticCurveTo(45,30,45,-30);
+  c.closePath(); c.fill();
+  c.fillRect(-15,40,30,26);
+  c.fillRect(-35,66,70,12);
+  c.beginPath(); c.arc(0,-5,16,0,Math.PI*2); c.fillStyle='#fff6d8'; c.fill();
+  c.fillStyle='#9c7a1e'; c.font='bold 20px Georgia';
+  c.textAlign='center'; c.fillText('★',0,2);
+  c.restore();
+
+  // title
+  c.textAlign = 'center';
+  c.fillStyle = '#f7e08a';
+  c.font = '900 52px Georgia, serif';
+  c.fillText('CERTIFICATE OF ACHIEVEMENT', W/2, 250);
+  c.font = 'bold 22px Georgia, serif';
+  c.fillStyle = '#d4af37';
+  c.fillText('SCHOLASTIC COGNITIVE APTITUDE TEST · aeExam', W/2, 286);
+
+  c.fillStyle = '#9aa6c2';
+  c.font = '18px Georgia, serif';
+  c.fillText('This certifies that', W/2, 350);
+
+  c.fillStyle = '#faf6ec';
+  c.font = 'bold 46px Georgia, serif';
+  c.fillText(state.name, W/2, 415);
+
+  c.fillStyle = '#9aa6c2';
+  c.font = '18px Georgia, serif';
+  c.fillText('has successfully completed the aeExam 100-question assessment', W/2, 455);
+  c.fillText('demonstrating measured aptitude across thirteen academic disciplines', W/2, 482);
+
+  // score
+  c.fillStyle = '#f7e08a';
+  c.font = '900 70px Georgia, serif';
+  c.fillText(pct + '%', W/2, 580);
+  c.fillStyle = '#9aa6c2';
+  c.font = '16px Georgia, serif';
+  c.fillText(state.correct + ' of ' + QUESTIONS.length + ' questions answered correctly', W/2, 610);
+
+  // tier badge
+  let tier = pct>=90?'GENIUS LEVEL — DISTINCTION':pct>=75?'ADVANCED ACHIEVER':pct>=55?'PROMISING SCHOLAR':'RISING LEARNER';
+  c.fillStyle = '#d4af37';
+  c.font = 'bold 18px Georgia, serif';
+  c.fillText(tier, W/2, 645);
+
+  // date + footer line
+  c.fillStyle = '#7d8aa6';
+  c.font = '14px Georgia, serif';
+  c.fillText('Issued ' + state.date + '  ·  Verified Digital Certificate  ·  aeExam Assessment System', W/2, 760);
+
+  c.strokeStyle = 'rgba(201,151,31,0.4)';
+  c.beginPath(); c.moveTo(W/2-180,790); c.lineTo(W/2+180,790); c.stroke();
+  c.fillStyle = '#9aa6c2';
+  c.font = '13px Georgia, serif';
+  c.fillText('Authorized Signature · aeExam Examination Board', W/2, 808);
+}
+
+document.getElementById('downloadCertBtn').onclick = ()=>{
+  const cv = document.getElementById('certCanvas');
+  const link = document.createElement('a');
+  link.download = 'aeExam-Certificate-' + (state.name||'candidate').replace(/\s+/g,'_') + '.png';
+  link.href = cv.toDataURL('image/png');
+  link.click();
+};
+
+document.getElementById('shareCertBtn').onclick = async ()=>{
+  const cv = document.getElementById('certCanvas');
+  const pct = Math.round((state.correct/QUESTIONS.length)*100);
+  const text = state.name + ' just scored ' + pct + '% on the aeExam Genius Youth Ability Test! 🏆';
+  try{
+    if(navigator.share){
+      cv.toBlob(async (blob)=>{
+        const file = new File([blob], 'scat-certificate.png', {type:'image/png'});
+        try{
+          await navigator.share({title:'aeExam Certificate', text:text, files:[file]});
+        }catch(e){
+          await navigator.share({title:'aeExam Certificate', text:text});
+        }
+      });
+    } else {
+      await navigator.clipboard.writeText(text);
+      alert('Result copied to clipboard:\n\n' + text);
+    }
+  }catch(e){
+    alert('Sharing is not supported on this browser. You can still download the certificate image.');
+  }
+};
+
+/* ======================================================================
+   EMBED CODE COPY
+====================================================================== */
+document.getElementById('copyEmbedBtn').onclick = async ()=>{
+  const code = document.getElementById('embedCode').textContent;
+  try{
+    await navigator.clipboard.writeText(code);
+    const btn = document.getElementById('copyEmbedBtn');
+    const original = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    setTimeout(()=> btn.textContent = original, 1800);
+  }catch(e){
+    alert('Could not copy automatically — please select and copy the code manually.');
+  }
+};
+
+/* ======================================================================
+   SOCIAL ACTIONS — like / bless / favorite / share
+====================================================================== */
+async function shareContent(title, url){
+  const fullUrl = url.startsWith('http') ? url : (location.origin + location.pathname + url);
+  const text = (title || 'aeExam') + ' — ' + (I18N[currentLang].brandFull || 'aeExam');
+  if(navigator.share){
+    try{ await navigator.share({title:title, text:text, url:fullUrl}); }catch(e){ /* user cancelled */ }
+  }else{
+    try{
+      await navigator.clipboard.writeText(fullUrl);
+      alert('Link copied! 🔗');
+    }catch(e){ /* clipboard unavailable */ }
+  }
+}
+
+(function initSocialActions(){
+  const likeBtn = document.getElementById('likeBtn');
+  const likeCount = document.getElementById('likeCount');
+  const favBtn = document.getElementById('favBtn');
+  const blessBtn = document.getElementById('blessBtn');
+  const shareTopBtn = document.getElementById('shareTopBtn');
+  const inviteFriendsBtn = document.getElementById('inviteFriendsBtn');
+  const memoBtn = document.getElementById('memoBtn');
+  const boardBtn = document.getElementById('boardBtn');
+
+  let likes = parseInt(localStorage.getItem('ae_likes') || '128', 10);
+  let liked = localStorage.getItem('ae_liked') === '1';
+  if(likeCount) likeCount.textContent = likes;
+  if(liked && likeBtn) likeBtn.classList.add('is-active');
+
+  if(likeBtn){
+    likeBtn.onclick = ()=>{
+      liked = !liked;
+      likes += liked ? 1 : -1;
+      likeBtn.classList.toggle('is-active', liked);
+      likeCount.textContent = likes;
+      localStorage.setItem('ae_likes', likes);
+      localStorage.setItem('ae_liked', liked ? '1' : '0');
+    };
+  }
+
+  if(favBtn){
+    let saved = localStorage.getItem('ae_favorited') === '1';
+    favBtn.classList.toggle('is-active', saved);
+    favBtn.onclick = ()=>{
+      saved = !saved;
+      favBtn.classList.toggle('is-active', saved);
+      localStorage.setItem('ae_favorited', saved ? '1' : '0');
+    };
+  }
+
+  if(blessBtn){
+    blessBtn.onclick = ()=>{
+      const msg = prompt('Leave a blessing or message of encouragement 💬');
+      if(msg && msg.trim()){
+        const list = JSON.parse(localStorage.getItem('ae_blessings') || '[]');
+        list.push({text:msg.trim(), date:new Date().toISOString()});
+        localStorage.setItem('ae_blessings', JSON.stringify(list));
+        alert('Thank you for your blessing! 🙏');
+      }
+    };
+  }
+
+  if(shareTopBtn) shareTopBtn.onclick = ()=> shareContent(document.title, location.href);
+  if(inviteFriendsBtn) inviteFriendsBtn.onclick = ()=> shareContent('Join me on aeExam!', location.href);
+
+  if(memoBtn){
+    memoBtn.onclick = ()=>{
+      const list = JSON.parse(localStorage.getItem('ae_saved_tests') || '[]');
+      if(!list.length){ alert('No saved tests yet — tap ⭐ Save on any test to add it here.'); return; }
+      alert('My Saved Tests:\n' + list.join('\n'));
+    };
+  }
+
+  if(boardBtn){
+    boardBtn.onclick = ()=>{
+      const list = JSON.parse(localStorage.getItem('ae_blessings') || '[]');
+      if(!list.length){ alert('No messages yet — be the first to leave a blessing! 💬'); return; }
+      alert(list.slice(-10).map(b=>'• '+b.text).join('\n'));
+    };
+  }
+})();
+
+/* ======================================================================
+   AVATAR / GALLERY CAROUSEL
+====================================================================== */
+(function initGallery(){
+  const track = document.getElementById('galleryTrack');
+  const dotsWrap = document.getElementById('galleryDots');
+  const prevBtn = document.getElementById('galleryPrev');
+  const nextBtn = document.getElementById('galleryNext');
+  const uploadInput = document.getElementById('galleryUpload');
+  if(!track) return;
+
+  let images = JSON.parse(localStorage.getItem('ae_gallery_images') || '[]');
+  let idx = 0;
+  let rotateTimer = null;
+
+  function render(){
+    track.innerHTML = '';
+    if(!images.length){
+      const slide = document.createElement('div');
+      slide.className = 'gallery-slide';
+      slide.textContent = '📷';
+      track.appendChild(slide);
+      dotsWrap.innerHTML = '';
+      prevBtn.style.display = 'none';
+      nextBtn.style.display = 'none';
+      track.style.transform = 'translateX(0%)';
+      return;
+    }
+    images.forEach(src=>{
+      const slide = document.createElement('div');
+      slide.className = 'gallery-slide';
+      slide.style.backgroundImage = "url('"+src+"')";
+      track.appendChild(slide);
+    });
+    dotsWrap.innerHTML = '';
+    images.forEach((_,i)=>{
+      const dot = document.createElement('div');
+      dot.className = 'gallery-dot' + (i===idx ? ' active':'');
+      dotsWrap.appendChild(dot);
+    });
+    prevBtn.style.display = images.length > 1 ? 'flex' : 'none';
+    nextBtn.style.display = images.length > 1 ? 'flex' : 'none';
+    track.style.transform = 'translateX(-' + (idx*100) + '%)';
+  }
+
+  function goTo(n){
+    if(!images.length) return;
+    idx = (n + images.length) % images.length;
+    render();
+  }
+
+  function startRotate(){
+    clearInterval(rotateTimer);
+    if(images.length > 1){
+      rotateTimer = setInterval(()=> goTo(idx+1), 3500);
+    }
+  }
+
+  if(prevBtn) prevBtn.onclick = ()=>{ goTo(idx-1); startRotate(); };
+  if(nextBtn) nextBtn.onclick = ()=>{ goTo(idx+1); startRotate(); };
+
+  if(uploadInput){
+    uploadInput.onchange = (e)=>{
+      const files = Array.from(e.target.files || []);
+      if(!files.length) return;
+      let pending = files.length;
+      files.forEach(file=>{
+        const reader = new FileReader();
+        reader.onload = (ev)=>{
+          images.push(ev.target.result);
+          pending--;
+          if(pending === 0){
+            try{ localStorage.setItem('ae_gallery_images', JSON.stringify(images)); }catch(err){ /* storage full */ }
+            idx = images.length - 1;
+            render();
+            startRotate();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      uploadInput.value = '';
+    };
+  }
+
+  render();
+  startRotate();
+})();
+
+/* ======================================================================
+   INIT
+====================================================================== */
+buildLangBar();
+applyI18n();
+
+// default date = today
+(function setDefaultDate(){
+  const d = new Date();
+  document.getElementById('candidateDate').value = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+})();
+
+})();
+</script>
+</body>
+</html>
